@@ -1,15 +1,574 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 15 - Christmas Light Words</title>
+
+<style>
+
+body {
+
+    margin: 0;
+
+    padding: 20px;
+
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0a1f44,
+            #132f63
+        );
+
+    color: white;
+}
+
+.card {
+
+    max-width: 700px;
+
+    margin: auto;
+}
+
+h1 {
+
+    color: gold;
+}
+
+.phrase {
+
+    margin-top: 30px;
+
+    font-size: 1.8rem;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    word-break: break-word;
+}
+
+.options {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+button {
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.correct {
+
+    background: #2e7d32;
+
+    color: white;
+}
+
+.wrong {
+
+    background: #c62828;
+
+    color: white;
+}
+
+.hidden {
+
+    display: none;
+}
+
+.lights {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 25px 0;
+}
+
+.bulb {
+
+    width: 22px;
+
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: #444;
+
+    opacity: .4;
+}
+
+.bulb.lit {
+
+    opacity: 1;
+
+    box-shadow:
+        0 0 15px currentColor,
+        0 0 30px currentColor;
+
+    animation:
+        twinkle .5s infinite alternate;
+}
+
+.red {
+
+    color: #ff5252;
+
+    background: #ff5252;
+}
+
+.green {
+
+    color: #4caf50;
+
+    background: #4caf50;
+}
+
+.yellow {
+
+    color: #ffd600;
+
+    background: #ffd600;
+}
+
+.blue {
+
+    color: #40c4ff;
+
+    background: #40c4ff;
+}
+
+@keyframes twinkle {
+
+    from {
+
+        transform: scale(1);
+    }
+
+    to {
+
+        transform: scale(1.15);
+    }
+
+}
+
+.complete {
+
+    margin-top: 30px;
+
+    animation:
+        glow 1s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+
+        text-shadow:
+            0 0 10px gold;
+    }
+
+    to {
+
+        text-shadow:
+            0 0 25px gold,
+            0 0 50px gold;
+    }
+
+}
+
+.voucher {
+
+    margin-top: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf5,
+            #fff4cc
+        );
+
+    color: #222;
+
+    border:
+        3px dashed gold;
+
+    border-radius: 20px;
+
+    padding: 25px;
+}
+
+.footer {
+
+    margin-top: 25px;
+
+    color: gold;
+
+    font-weight: bold;
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Day 15 🎄</h1>
+<div class="card">
+
+    <h1>
+        🎄 Day 15 🎄
+    </h1>
+
+    <h2>
+        Christmas Light Words
+    </h2>
 
     <p>
-        This surprise isn't ready yet...
+        Put the spaces back into the Christmas phrases.
     </p>
 
+    <div class="lights">
+
+        <div class="bulb red"></div>
+        <div class="bulb green"></div>
+        <div class="bulb yellow"></div>
+        <div class="bulb blue"></div>
+
+    </div>
+
+    <!-- Puzzle Area -->
+
+    <div id="game">
+
+        <div id="phrase"
+             class="phrase"></div>
+
+        <div id="choices"
+             class="options"></div>
+
+    </div>
+
+    <!-- Completion -->
+
+    <div id="complete"
+         class="hidden">
+
+        <div class="complete">
+
+            <h2>
+                💡 LIGHT MASTER 💡
+            </h2>
+
+            <p>
+                Every Christmas phrase was solved.
+            </p>
+
+        </div>
+
+        <div class="voucher">
+
+            <h2>
+                ☕ COFFEE DATE VOUCHER ☕
+            </h2>
+
+            <p>
+                Redeemable for:
+            </p>
+
+            <p>
+
+                ☕ Coffee<br>
+                🍰 Something sweet<br>
+                ❤️ Quality time together
+
+            </p>
+
+            <p>
+
+                Issued by ❤️ Tim ❤️
+
+            </p>
+
+        </div>
+
+        <div class="footer">
+
+            ❤️ 25 Days ❤️<br>
+            of Christmas
+
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="music" loop>
+
+    <source
+        src="audio/dec15-here-comes.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+<script>
+
+const rounds = [
+
+{
+    puzzle:
+        "MERRYCHRISTMAS",
+
+    answers: [
+
+        "MERRY CHRISTMAS",
+        "MERRYCH RIS TMAS",
+        "MER RY CHRISTMAS",
+        "MERRY CHRIST MAS"
+
+    ],
+
+    correct: 0
+},
+
+{
+    puzzle:
+        "GINGERBREADHOUSE",
+
+    answers: [
+
+        "GINGER BREADHOUSE",
+        "GINGERBREAD HOUSE",
+        "GINGERB READ HOUSE",
+        "GINGER BREAD HOUSE"
+
+    ],
+
+    correct: 1
+},
+
+{
+    puzzle:
+        "SLEIGHBELLSRING",
+
+    answers: [
+
+        "SLEIGH BELLS RING",
+        "SLEIGHBEL LS RING",
+        "SLEIGH BELLSRING",
+        "SLEIGHBELL SRING"
+
+    ],
+
+    correct: 0
+},
+
+{
+    puzzle:
+        "ALLIWANTFORCHRISTMASISYOU",
+
+    answers: [
+
+        "ALL I WANT FOR CHRISTMAS IS YOU",
+        "ALLIWANT FOR CHRISTMAS IS YOU",
+        "ALL I WANT FORCHRISTMAS IS YOU",
+        "ALL I WANT FOR CHRISTMASIS YOU"
+
+    ],
+
+    correct: 0
+}
+
+];
+
+let current = 0;
+
+let musicStarted = false;
+
+const phrase =
+    document.getElementById(
+        "phrase"
+    );
+
+const choices =
+    document.getElementById(
+        "choices"
+    );
+
+function startMusic() {
+
+    if (musicStarted)
+        return;
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    music.volume = 0.2;
+
+    music.play()
+        .catch(() => {});
+
+    musicStarted = true;
+}
+
+function lightBulb(index) {
+
+    const bulbs =
+        document.querySelectorAll(
+            ".bulb"
+        );
+
+    bulbs[index]
+        .classList.add(
+            "lit"
+        );
+}
+
+function loadRound() {
+
+    const round =
+        rounds[current];
+
+    phrase.textContent =
+        round.puzzle;
+
+    choices.innerHTML =
+        "";
+
+    round.answers.forEach(
+        (
+            answer,
+            index
+        ) => {
+
+            const btn =
+                document.createElement(
+                    "button"
+                );
+
+            btn.textContent =
+                answer;
+
+            btn.onclick =
+                () =>
+                    checkAnswer(
+                        btn,
+                        index
+                    );
+
+            choices
+                .appendChild(
+                    btn
+                );
+
+        }
+    );
+
+}
+
+function checkAnswer(
+    button,
+    index
+) {
+
+    startMusic();
+
+    const round =
+        rounds[current];
+
+    if (
+        index ===
+        round.correct
+    ) {
+
+        button.classList.add(
+            "correct"
+        );
+
+        lightBulb(current);
+
+        setTimeout(() => {
+
+            current++;
+
+            if (
+                current >=
+                rounds.length
+            ) {
+
+                finishGame();
+
+            } else {
+
+                loadRound();
+
+            }
+
+        }, 800);
+
+    } else {
+
+        button.classList.add(
+            "wrong"
+        );
+
+    }
+
+}
+
+function finishGame() {
+
+    document
+        .getElementById(
+            "game"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+    document
+        .getElementById(
+            "complete"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+}
+
+loadRound();
+
+</script>
+
 </body>
+
 </html>
