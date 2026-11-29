@@ -69,15 +69,279 @@ body {
     color: white;
 }
 
+.word-list {
+
+    max-width: 340px;
+
+    margin: 20px auto;
+
+    padding: 15px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.15);
+}
+
+.word-list ul {
+
+    padding: 0;
+
+    margin: 0;
+}
+
+.word-list li {
+
+    list-style: none;
+
+    padding: 4px;
+}
+
+.completed-word {
+
+    color: green;
+
+    font-weight: bold;
+}
+
+.hidden {
+
+    display: none;
+}
+
+.completed-board {
+
+    animation:
+        candyFlash .5s infinite alternate;
+}
+
+@keyframes candyFlash {
+
+    from {
+
+        box-shadow:
+            0 0 10px red;
+    }
+
+    to {
+
+        box-shadow:
+            0 0 20px red,
+            0 0 40px white,
+            0 0 60px red;
+    }
+
+}
+
+.reveal-button {
+
+    background:
+        linear-gradient(
+            135deg,
+            #d32f2f,
+            #ff5252
+        );
+
+    color: white;
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px 24px;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.voucher {
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf5,
+            #fff4cc
+        );
+
+    border:
+        3px dashed #d4af37;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-top: 20px;
+}
+
+.voucher-header {
+
+    background: #c62828;
+
+    color: white;
+
+    font-weight: bold;
+
+    padding: 12px;
+
+    margin:
+        -25px
+        -25px
+        20px
+        -25px;
+}
+
+.gold-seal {
+
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+    background: gold;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    font-size: .7rem;
+
+    font-weight: bold;
+}
+      
 </style>
 
 </head>
 
 <body>
 
-<h1>🎄 Day 13 Grid Test 🎄</h1>
+<h1>🍬 Day 13 🍬</h1>
+
+<h2>
+    Christmas Word Search
+</h2>
+
+<p>
+    Find all 10 Christmas words hidden in the puzzle.
+</p>
+
+<div class="word-list">
+
+    <ul>
+
+        <li id="word-MISTLETOE">⬜ MISTLETOE</li>
+        <li id="word-REINDEER">⬜ REINDEER</li>
+        <li id="word-SANTA">⬜ SANTA</li>
+        <li id="word-NUTCRACKER">⬜ NUTCRACKER</li>
+        <li id="word-TINSEL">⬜ TINSEL</li>
+        <li id="word-CANDYCANE">⬜ CANDYCANE</li>
+        <li id="word-SLEIGHBELLS">⬜ SLEIGHBELLS</li>
+        <li id="word-GINGERBREAD">⬜ GINGERBREAD</li>
+        <li id="word-STOCKING">⬜ STOCKING</li>
+        <li id="word-STARLIGHT">⬜ STARLIGHT</li>
+
+    </ul>
+
+</div>
 
 <div id="grid"></div>
+
+<div id="complete-screen"
+     class="hidden">
+
+    <h2>
+        🎉 Word Wizard! 🎉
+    </h2>
+
+    <p>
+        You found every hidden word.
+    </p>
+
+    <p>
+        ✨ Christmas vocabulary champion ✨
+    </p>
+
+    <button
+        class="reveal-button"
+        onclick="showVoucher()">
+
+        💆 Reveal Voucher 💆
+
+    </button>
+
+</div>
+
+<div id="voucher"
+     class="hidden">
+
+    <div class="voucher">
+
+        <div class="gold-seal">
+
+            VALID<br>
+            FOR<br>
+            MASSAGE
+
+        </div>
+
+        <div class="voucher-header">
+
+            EXCLUSIVE CHRISTMAS VOUCHER
+
+        </div>
+
+        <h2>
+            💆 MASSAGE VOUCHER 💆
+        </h2>
+
+        <p>
+            This voucher entitles the holder to:
+        </p>
+
+        <p>
+            ✨ Relaxation<br>
+            💆 A Massage<br>
+            ❤️ Peace & Quiet
+        </p>
+
+        <p>
+            No expiry date.
+        </p>
+
+        <p>
+            Issued by ❤️ Tim ❤️
+        </p>
+
+    </div>
+
+    <br>
+
+    <h2>
+        ❤️ 25 Days ❤️<br>
+        of Christmas
+    </h2>
+
+</div>
+
+<audio id="music" loop>
+    <source
+        src="audio/dec13-sleigh.mp3"
+        type="audio/mpeg">
+</audio>
 
 <script>
 
@@ -543,43 +807,112 @@ function finishSelection() {
             )
             .join("");
 
-            const match =
-                placedWords.find(
-                    entry =>
-                        entry.word === word
-                );
-            
-            if (
-                match &&
-                !foundWords.has(word)
-            ) {
-            
-                foundWords.add(word);
-            
-                selectedCells.forEach(
-                    cell =>
-                        cell.classList.add(
-                            "found"
-                        )
-                );
-            
-                console.log(
-                    "Found:",
-                    word
-                );
-            
-            } else {
-            
-                selectedCells.forEach(
-                    cell =>
-                        cell.classList.remove(
-                            "selected"
-                        )
-                );
-            
-            }
-            
-            clearSelection();
+    const match =
+        placedWords.find(
+            entry =>
+                entry.word === word
+        );
+
+    if (
+        match &&
+        !foundWords.has(word)
+    ) {
+
+        foundWords.add(word);
+
+        selectedCells.forEach(
+            cell =>
+                cell.classList.add(
+                    "found"
+                )
+        );
+
+        const item =
+            document.getElementById(
+                "word-" + word
+            );
+
+        item.innerHTML =
+            "✅ " + word;
+
+        item.classList.add(
+            "completed-word"
+        );
+
+        if (
+            foundWords.size ===
+            words.length
+        ) {
+
+            finishGame();
+
+        }
+
+    } else {
+
+        selectedCells.forEach(
+            cell =>
+                cell.classList.remove(
+                    "selected"
+                )
+        );
+
+    }
+
+    clearSelection();
+
+}
+
+function finishGame() {
+
+    document
+        .getElementById(
+            "grid"
+        )
+        .classList.add(
+            "completed-board"
+        );
+
+    setTimeout(() => {
+
+        document
+            .getElementById(
+                "complete-screen"
+            )
+            .classList.remove(
+                "hidden"
+            );
+
+        document
+            .getElementById(
+                "complete-screen"
+            )
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }, 1500);
+
+}
+
+function showVoucher() {
+
+    document
+        .getElementById(
+            "voucher"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+    document
+        .getElementById(
+            "voucher"
+        )
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
 }
       
 console.log(
