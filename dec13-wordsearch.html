@@ -499,18 +499,54 @@ function canPlace(
     return true;
 }
 
-function placeWord(word) {
+function scorePlacement(
+    word,
+    row,
+    col,
+    dr,
+    dc
+) {
 
-    let placed = false;
+    let score = 0;
 
-    let attempts = 0;
-
-    while (
-        !placed &&
-        attempts < 500
+    for (
+        let i = 0;
+        i < word.length;
+        i++
     ) {
 
-        attempts++;
+        const r =
+            row + dr * i;
+
+        const c =
+            col + dc * i;
+
+        if (
+            grid[r][c] ===
+            word[i]
+        ) {
+
+            score++;
+        }
+
+    }
+
+    return score;
+
+}
+      
+function placeWord(word) {
+
+    let bestPlacement =
+        null;
+
+    let bestScore = -1;
+
+    for (
+        let attempt = 0;
+        attempt < 500;
+        attempt++
+    ) {
 
         const dir =
             directions[
@@ -545,54 +581,89 @@ function placeWord(word) {
             continue;
         }
 
-        for (
-            let i = 0;
-            i < word.length;
-            i++
+        const score =
+            scorePlacement(
+                word,
+                row,
+                col,
+                dr,
+                dc
+            );
+
+        if (
+            score > bestScore
         ) {
 
-            const r =
-                row + dr * i;
+            bestScore = score;
 
-            const c =
-                col + dc * i;
+            bestPlacement = {
 
-            grid[r][c] =
-                word[i];
+                row,
+                col,
+                dr,
+                dc
+
+            };
+
         }
 
-        placedWords.push({
-
-            word,
-
-            start: [
-                row,
-                col
-            ],
-
-            end: [
-
-                row +
-                dr *
-                (word.length - 1),
-
-                col +
-                dc *
-                (word.length - 1)
-            ]
-
-        });
-
-        placed = true;
     }
 
-    if (!placed) {
+    if (!bestPlacement) {
 
         console.error(
             "Failed to place",
             word
         );
+
+        return;
     }
+
+    const {
+        row,
+        col,
+        dr,
+        dc
+    } = bestPlacement;
+
+    for (
+        let i = 0;
+        i < word.length;
+        i++
+    ) {
+
+        const r =
+            row + dr * i;
+
+        const c =
+            col + dc * i;
+
+        grid[r][c] =
+            word[i];
+    }
+
+    placedWords.push({
+
+        word,
+
+        start: [
+            row,
+            col
+        ],
+
+        end: [
+
+            row +
+            dr *
+            (word.length - 1),
+
+            col +
+            dc *
+            (word.length - 1)
+
+        ]
+
+    });
 
 }
 
@@ -751,10 +822,25 @@ function extendSelection(cell) {
     );
 
 }
+
+words
+    .sort(
+        (a,b) =>
+            b.length - a.length
+    )
+    .forEach(
+        placeWord
+    );
       
-words.forEach(
-    placeWord
-);
+words
+    .sort(
+        (a,b) =>
+            b.length -
+            a.length
+    )
+    .forEach(
+        placeWord
+    );
 
 const alphabet =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
