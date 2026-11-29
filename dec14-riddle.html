@@ -1,15 +1,502 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 14 - Riddle Chest</title>
+
+<style>
+
+body {
+
+    margin: 0;
+
+    padding: 20px;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            180deg,
+            #8b0000,
+            #b22222
+        );
+
+    color: white;
+
+    text-align: center;
+}
+
+.card {
+
+    max-width: 600px;
+
+    margin: auto;
+
+    background:
+        rgba(255,255,255,.12);
+
+    backdrop-filter: blur(6px);
+
+    border-radius: 20px;
+
+    padding: 25px;
+}
+
+h1 {
+
+    color: gold;
+}
+
+.riddle {
+
+    margin-top: 25px;
+}
+
+.question {
+
+    font-size: 1.2rem;
+
+    line-height: 1.6;
+}
+
+.options {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+button {
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: white;
+
+    color: #8b0000;
+}
+
+button:hover {
+
+    transform: scale(1.02);
+}
+
+.hidden {
+
+    display: none;
+}
+
+.correct {
+
+    background: #2e7d32 !important;
+
+    color: white;
+}
+
+.wrong {
+
+    background: #c62828 !important;
+
+    color: white;
+}
+
+.chest {
+
+    font-size: 5rem;
+
+    margin: 20px 0;
+}
+
+.unlock {
+
+    animation:
+        glow 1s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+
+        text-shadow:
+            0 0 10px gold;
+    }
+
+    to {
+
+        text-shadow:
+            0 0 30px gold,
+            0 0 60px gold;
+    }
+
+}
+
+.memory {
+
+    background:
+        rgba(255,255,255,.15);
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    margin-top: 20px;
+
+    line-height: 1.7;
+}
+
+.footer {
+
+    margin-top: 25px;
+
+    color: gold;
+
+    font-weight: bold;
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Day 14 🎄</h1>
+<div class="card">
+
+    <h1>
+        🎁 Day 14 🎁
+    </h1>
+
+    <h2>
+        The Christmas Riddle Chest
+    </h2>
 
     <p>
-        This surprise isn't ready yet...
+        Solve all 3 riddles to unlock today's secret.
     </p>
 
+    <div class="chest" id="chest">
+
+        🎁
+
+    </div>
+
+    <!-- Riddle 1 -->
+
+    <div
+        id="riddle1"
+        class="riddle">
+
+        <div class="question">
+
+            I travel all around the world,<br>
+            but stay in one corner.<br><br>
+
+            What am I?
+
+        </div>
+
+        <div class="options">
+
+            <button onclick="checkAnswer(this,true,1)">
+                Stamp
+            </button>
+
+            <button onclick="checkAnswer(this,false,1)">
+                Book
+            </button>
+
+            <button onclick="checkAnswer(this,false,1)">
+                Snowflake
+            </button>
+
+            <button onclick="checkAnswer(this,false,1)">
+                Elf
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Riddle 2 -->
+
+    <div
+        id="riddle2"
+        class="riddle hidden">
+
+        <div class="question">
+
+            The more of me there is,<br>
+            the less you can see.<br><br>
+
+            What am I?
+
+        </div>
+
+        <div class="options">
+
+            <button onclick="checkAnswer(this,true,2)">
+                Darkness
+            </button>
+
+            <button onclick="checkAnswer(this,false,2)">
+                Snow
+            </button>
+
+            <button onclick="checkAnswer(this,false,2)">
+                Fog
+            </button>
+
+            <button onclick="checkAnswer(this,false,2)">
+                Rain
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Riddle 3 -->
+
+    <div
+        id="riddle3"
+        class="riddle hidden">
+
+        <div class="question">
+
+            I am not a place.<br>
+            I am not a thing.<br><br>
+
+            Yet some of my favourite
+            Christmas memories
+            live here.<br><br>
+
+            What am I?
+
+        </div>
+
+        <div class="options">
+
+            <button onclick="checkAnswer(this,true,3)">
+                Us
+            </button>
+
+            <button onclick="checkAnswer(this,false,3)">
+                Home
+            </button>
+
+            <button onclick="checkAnswer(this,false,3)">
+                Australia
+            </button>
+
+            <button onclick="checkAnswer(this,false,3)">
+                Paris
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Completion -->
+
+    <div
+        id="complete"
+        class="hidden">
+
+        <h2>
+            🎉 Riddle Master! 🎉
+        </h2>
+
+        <p>
+            Every answer was correct.
+        </p>
+
+        <p>
+            ✨ The Christmas Chest Unlocks... ✨
+        </p>
+
+        <div class="memory">
+
+            <h3>
+                ❤️ Favourite Memory #1 ❤️
+            </h3>
+
+            <p>
+
+                One of my favourite memories
+                is simply laughing with you
+                until neither of us could breathe,
+                even though we've completely
+                forgotten what started it.
+
+            </p>
+
+            <p>
+
+                Thank you for filling my life
+                with moments like that.
+
+            </p>
+
+        </div>
+
+        <div class="footer">
+
+            ❤️ 25 Days ❤️<br>
+            of Christmas
+
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="music" loop>
+
+    <source
+        src="audio/dec14-gifts.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+<script>
+
+let musicStarted =
+    false;
+
+function startMusic() {
+
+    if (musicStarted)
+        return;
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    music.volume = 0.2;
+
+    music.play()
+        .catch(() => {});
+
+    musicStarted =
+        true;
+
+}
+
+function checkAnswer(
+    button,
+    correct,
+    stage
+) {
+
+    startMusic();
+
+    if (!correct) {
+
+        button.classList.add(
+            "wrong"
+        );
+
+        return;
+    }
+
+    button.classList.add(
+        "correct"
+    );
+
+    setTimeout(() => {
+
+        if (stage === 1) {
+
+            document
+                .getElementById(
+                    "riddle2"
+                )
+                .classList.remove(
+                    "hidden"
+                );
+
+        }
+
+        if (stage === 2) {
+
+            document
+                .getElementById(
+                    "riddle3"
+                )
+                .classList.remove(
+                    "hidden"
+                );
+
+        }
+
+        if (stage === 3) {
+
+            finishGame();
+
+        }
+
+    }, 600);
+
+}
+
+function finishGame() {
+
+    const chest =
+        document.getElementById(
+            "chest"
+        );
+
+    chest.innerHTML = "✨🎁✨";
+
+    chest.classList.add(
+        "unlock"
+    );
+
+    setTimeout(() => {
+
+        document
+            .getElementById(
+                "complete"
+            )
+            .classList.remove(
+                "hidden"
+            );
+
+        document
+            .getElementById(
+                "complete"
+            )
+            .scrollIntoView({
+
+                behavior:
+                    "smooth"
+
+            });
+
+    }, 1500);
+
+}
+
+</script>
+
 </body>
+
 </html>
