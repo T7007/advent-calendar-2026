@@ -104,6 +104,8 @@ body {
     color: green;
 
     font-weight: bold;
+
+    transition: all .3s ease;
 }
 
 .hidden {
@@ -222,6 +224,33 @@ body {
 
     font-weight: bold;
 }
+
+.word-list li {
+
+    list-style: none;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 4px 0;
+}
+
+.status {
+
+    width: 24px;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+.word {
+
+    text-align: left;
+}      
       
 </style>
 
@@ -243,16 +272,55 @@ body {
 
     <ul>
 
-        <li id="word-MISTLETOE">⬜ MISTLETOE</li>
-        <li id="word-REINDEER">⬜ REINDEER</li>
-        <li id="word-SANTA">⬜ SANTA</li>
-        <li id="word-NUTCRACKER">⬜ NUTCRACKER</li>
-        <li id="word-TINSEL">⬜ TINSEL</li>
-        <li id="word-CANDYCANE">⬜ CANDYCANE</li>
-        <li id="word-SLEIGHBELLS">⬜ SLEIGHBELLS</li>
-        <li id="word-GINGERBREAD">⬜ GINGERBREAD</li>
-        <li id="word-STOCKING">⬜ STOCKING</li>
-        <li id="word-STARLIGHT">⬜ STARLIGHT</li>
+        <li id="word-MISTLETOE">⬜ MISTLETOE
+            <span class="status">⬜</span>
+            <span class="word">MISTLETOE</span>
+        </li>
+        
+        <li id="word-REINDEER">⬜ REINDEER
+            <span class="status">⬜</span>
+            <span class="word">REINDEER</span>
+        </li>
+          
+        <li id="word-SANTA">⬜ SANTA
+            <span class="status">⬜</span>
+            <span class="word">SANTA</span> 
+        </li>
+          
+        <li id="word-NUTCRACKER">⬜ NUTCRACKER
+            <span class="status">⬜</span>
+            <span class="word">NUTCRACKER</span> 
+        </li>
+          
+        <li id="word-TINSEL">⬜ TINSEL
+            <span class="status">⬜</span>
+            <span class="word">TINSEL</span> 
+        </li>
+          
+        <li id="word-CANDYCANE">⬜ CANDYCANE
+            <span class="status">⬜</span>
+            <span class="word">CANDYCANE</span> 
+        </li>
+          
+        <li id="word-SLEIGHBELLS">⬜ SLEIGHBELLS
+            <span class="status">⬜</span>
+            <span class="word">SLEIGHBELLS</span> 
+        </li>
+          
+        <li id="word-GINGERBREAD">⬜ GINGERBREAD
+            <span class="status">⬜</span>
+            <span class="word">GINGERBREAD</span> 
+        </li>
+          
+        <li id="word-STOCKING">⬜ STOCKING
+            <span class="status">⬜</span>
+            <span class="word">STOCKING</span> 
+        </li>
+          
+        <li id="word-STARLIGHT">⬜ STARLIGHT
+            <span class="status">⬜</span>
+            <span class="word">STARLIGHT</span> 
+        </li>
 
     </ul>
 
@@ -832,8 +900,9 @@ function finishSelection() {
                 "word-" + word
             );
 
-        item.innerHTML =
-            "✅ " + word;
+        item.querySelector(
+            ".status"
+        ).textContent = "✅";
 
         item.classList.add(
             "completed-word"
