@@ -373,7 +373,8 @@ body {
         </div>
 
         <h2>
-            💆 MASSAGE VOUCHER 💆
+            MASSAGE VOUCHER<br>
+            💆
         </h2>
 
         <p>
@@ -458,6 +459,8 @@ let selectedCells = [];
 
 const foundWords =
     new Set();
+
+let musicStarted = false;
       
 function canPlace(
     word,
@@ -612,6 +615,26 @@ function clearSelection() {
 }
 
 function startSelection(cell) {
+
+    if (!musicStarted) {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        music.volume = 0.2;
+
+        music.play()
+            .catch(error => {
+                console.log(
+                    "Music failed:",
+                    error
+                );
+            });
+
+        musicStarted = true;
+    }
 
     clearSelection();
 
