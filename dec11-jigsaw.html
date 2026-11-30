@@ -507,6 +507,32 @@
 
         createBoard();
 
+        document.addEventListener(
+            "visibilitychange",
+            () => {
+        
+                const music =
+                    document.getElementById(
+                        "music"
+                    );
+        
+                if (!music)
+                    return;
+        
+                if (document.hidden) {
+        
+                    music.pause();
+        
+                } else {
+        
+                    music.play()
+                        .catch(() => {});
+        
+                }
+        
+            }
+        );
+        
     </script>
 
 </body>
