@@ -1,15 +1,614 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 16 - 12 Days of Christmas</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffcc80 0%,
+            #ff9e57 25%,
+            #e76f51 55%,
+            #7b4a96 100%
+        );
+
+    overflow-x: hidden;
+}
+
+/* Lens flare */
+
+.lens-flare {
+
+    position: fixed;
+
+    width: 320px;
+    height: 320px;
+
+    top: -80px;
+    left: -40px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            rgba(255,255,220,.75),
+            rgba(255,255,220,.25) 40%,
+            rgba(255,255,255,0) 70%
+        );
+
+    pointer-events: none;
+}
+
+/* Outback silhouette */
+
+.outback {
+
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 180px;
+
+    background:
+        linear-gradient(
+            to top,
+            #46220f,
+            #6a341a
+        );
+
+    clip-path: polygon(
+        0% 100%,
+        0% 40%,
+        10% 55%,
+        22% 35%,
+        35% 60%,
+        48% 25%,
+        62% 55%,
+        75% 40%,
+        90% 65%,
+        100% 50%,
+        100% 100%
+    );
+}
+
+/* Tree */
+
+.tree {
+
+    position: fixed;
+
+    right: 3%;
+
+    bottom: 40px;
+
+    width: 180px;
+
+    opacity: .85;
+
+    pointer-events: none;
+}
+
+/* Main content */
+
+.container {
+
+    position: relative;
+
+    z-index: 10;
+
+    max-width: 800px;
+
+    margin: 40px auto;
+
+    padding: 20px;
+}
+
+.card {
+
+    background:
+        rgba(0,0,0,.18);
+
+    backdrop-filter: blur(3px);
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 4px 20px rgba(0,0,0,.25);
+}
+
+h1 {
+
+    color: #fff8c6;
+
+    margin-top: 0;
+}
+
+.subtitle {
+
+    color: #ffe9b0;
+
+    margin-bottom: 25px;
+}
+
+.question {
+
+    margin: 18px 0;
+
+    text-align: left;
+}
+
+.question label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+}
+
+select {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    font-size: 1rem;
+}
+
+button {
+
+    margin-top: 25px;
+
+    padding: 14px 28px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: #fff4c4;
+
+    color: #6a341a;
+}
+
+button:hover {
+
+    transform: scale(1.03);
+}
+
+.progress {
+
+    margin: 20px 0;
+
+    color: #fff4c4;
+
+    font-weight: bold;
+}
+
+.correct {
+
+    color: #c7ffb6;
+}
+
+.hidden {
+
+    display: none;
+}
+
+.complete {
+
+    margin-top: 30px;
+
+    animation:
+        glow 1.2s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+
+        text-shadow:
+            0 0 10px rgba(255,255,255,.5);
+    }
+
+    to {
+
+        text-shadow:
+            0 0 20px #ffd54f,
+            0 0 40px #ffd54f;
+    }
+
+}
+
+.footer {
+
+    margin-top: 30px;
+
+    color: #fff4c4;
+
+    font-weight: bold;
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Day 16 🎄</h1>
+<div class="lens-flare"></div>
 
-    <p>
-        This surprise isn't ready yet...
-    </p>
+<div class="outback"></div>
+
+<img
+    src="images/dec01-tree.png"
+    alt=""
+    class="tree">
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>
+            🇦🇺 Day 16 🇦🇺
+        </h1>
+
+        <h2>
+            The 12 Days of Christmas
+        </h2>
+
+        <p class="subtitle">
+
+            How well do you know the famous Christmas song?
+
+        </p>
+
+        <div id="quiz">
+
+            <div class="question">
+                <label>Day 1</label>
+                <select id="q1"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 2</label>
+                <select id="q2"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 3</label>
+                <select id="q3"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 4</label>
+                <select id="q4"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 5</label>
+                <select id="q5"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 6</label>
+                <select id="q6"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 7</label>
+                <select id="q7"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 8</label>
+                <select id="q8"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 9</label>
+                <select id="q9"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 10</label>
+                <select id="q10"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 11</label>
+                <select id="q11"></select>
+            </div>
+
+            <div class="question">
+                <label>Day 12</label>
+                <select id="q12"></select>
+            </div>
+
+            <button onclick="checkAnswers()">
+
+                Check My Answers
+
+            </button>
+
+            <div
+                id="progress"
+                class="progress"></div>
+
+        </div>
+
+        <div
+            id="complete"
+            class="hidden">
+
+            <div class="complete">
+
+                <h2>
+                    🎉 CHRISTMAS SONG MASTER 🎉
+                </h2>
+
+                <p>
+
+                    You clearly know your Christmas classics!
+
+                </p>
+
+                <p>
+
+                    All 12 gifts were perfectly matched.
+
+                </p>
+
+            </div>
+
+            <div class="footer">
+
+                ❤️ 25 Days ❤️<br>
+                of Christmas
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="music">
+
+    <source
+        src="audio/dec16-hollis.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+<script>
+
+const gifts = [
+
+"A Partridge in a Pear Tree",
+"Two Turtle Doves",
+"Three French Hens",
+"Four Calling Birds",
+"Five Gold Rings",
+"Six Geese a-Laying",
+"Seven Swans a-Swimming",
+"Eight Maids a-Milking",
+"Nine Ladies Dancing",
+"Ten Lords a-Leaping",
+"Eleven Pipers Piping",
+"Twelve Drummers Drumming"
+
+];
+
+let musicStarted = false;
+
+function startMusic() {
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    if (!music.paused)
+        return;
+
+    music.volume = 0.2;
+
+    music.play()
+        .catch(() => {});
+
+    musicStarted = true;
+}
+
+document.addEventListener(
+    "click",
+    startMusic,
+    { once: true }
+);
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        if (!music)
+            return;
+
+        if (document.hidden) {
+
+            music.pause();
+
+        } else {
+
+            music.play()
+                .catch(() => {});
+
+        }
+
+    }
+);
+
+function shuffle(arr) {
+
+    return [...arr]
+        .sort(
+            () =>
+                Math.random() - .5
+        );
+
+}
+
+for (
+    let i = 1;
+    i <= 12;
+    i++
+) {
+
+    const select =
+        document.getElementById(
+            "q" + i
+        );
+
+    const options =
+        shuffle(gifts);
+
+    const blank =
+        document.createElement(
+            "option"
+        );
+
+    blank.value = "";
+    blank.textContent =
+        "Choose a gift";
+
+    select.appendChild(blank);
+
+    options.forEach(
+        gift => {
+
+            const option =
+                document.createElement(
+                    "option"
+                );
+
+            option.value =
+                gift;
+
+            option.textContent =
+                gift;
+
+            select.appendChild(
+                option
+            );
+
+        }
+    );
+
+}
+
+function checkAnswers() {
+
+    startMusic();
+
+    let correct = 0;
+
+    for (
+        let i = 1;
+        i <= 12;
+        i++
+    ) {
+
+        const answer =
+            document.getElementById(
+                "q" + i
+            ).value;
+
+        if (
+            answer ===
+            gifts[i - 1]
+        ) {
+
+            correct++;
+
+        }
+
+    }
+
+    document
+        .getElementById(
+            "progress"
+        )
+        .innerHTML =
+
+        `Correct: <span class="correct">${correct}/12</span>`;
+
+    if (
+        correct === 12
+    ) {
+
+        document
+            .getElementById(
+                "quiz"
+            )
+            .classList.add(
+                "hidden"
+            );
+
+        document
+            .getElementById(
+                "complete"
+            )
+            .classList.remove(
+                "hidden"
+            );
+
+    }
+
+}
+
+</script>
 
 </body>
+
 </html>
