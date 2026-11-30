@@ -47,6 +47,9 @@ Provides background music for a page.
 - Never autoplay on page load.
 - Start on first user interaction.
 - Volume should be subtle.
+- Pause when page becomes hidden
+- Resume automatically when page becomes visible
+- Continue from previous playback position
 
 Typical volume:
 
