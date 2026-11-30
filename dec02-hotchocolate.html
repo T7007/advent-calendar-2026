@@ -383,7 +383,9 @@ function render() {
         tile.addEventListener(
             "touchmove",
             e => {
-        
+
+                console.log("touch move");
+                
                 if (hasMoved)
                     return;
         
@@ -405,10 +407,12 @@ function render() {
                     );
         
                 if (distance > 15) {
+
+                    console.log("moving tile");                    
         
                     hasMoved = true;
         
-                    moveTile(index);
+                    moveTile(position);
         
                 }
         
