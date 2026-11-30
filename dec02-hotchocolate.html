@@ -282,6 +282,9 @@ const total = size * size;
 let tiles = [];
 let musicStarted = false;
 
+let touchStartX = 0;
+let touchStartY = 0;
+    
 function initPuzzle() {
 
     tiles = [...Array(total).keys()];
@@ -361,6 +364,48 @@ function render() {
             () => moveTile(position)
         );
 
+        tile.addEventListener(
+            "touchstart",
+            e => {
+        
+                touchStartX =
+                    e.touches[0].clientX;
+        
+                touchStartY =
+                    e.touches[0].clientY;
+        
+            }
+        );
+        
+        tile.addEventListener(
+            "touchend",
+            e => {
+        
+                const touchEndX =
+                    e.changedTouches[0].clientX;
+        
+                const touchEndY =
+                    e.changedTouches[0].clientY;
+        
+                const distance = Math.hypot(
+        
+                    touchEndX -
+                    touchStartX,
+        
+                    touchEndY -
+                    touchStartY
+        
+                );
+        
+                if (distance > 20) {
+        
+                    moveTile(position);
+        
+                }
+        
+            }
+        );
+        
         puzzle.appendChild(tile);
 
     });
