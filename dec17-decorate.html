@@ -1,15 +1,766 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 17 - Rescue The Tree</title>
+
+<style>
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    text-align: center;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            180deg,
+            #4e342e,
+            #6d4c41,
+            #8d6e63
+        );
+
+    overflow-x: hidden;
+}
+
+.container {
+
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 20px;
+}
+
+.card {
+
+    background:
+        rgba(255,255,255,.12);
+
+    backdrop-filter: blur(4px);
+
+    border-radius: 20px;
+
+    padding: 20px;
+}
+
+h1 {
+
+    color: #fff5d5;
+}
+
+.story {
+
+    line-height: 1.6;
+}
+
+.scene {
+
+    position: relative;
+
+    width: 320px;
+
+    height: 520px;
+
+    margin: 15px auto;
+}
+
+.tree {
+
+    position: absolute;
+
+    width: 260px;
+
+    left: 50%;
+
+    top: 0;
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+}
+
+.target {
+
+    position: absolute;
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 50%;
+}
+
+.star-zone {
+
+    top: 15px;
+    left: 130px;
+}
+
+.bell-zone {
+
+    top: 120px;
+    left: 80px;
+}
+
+.candy-zone {
+
+    top: 120px;
+    right: 80px;
+}
+
+.snow-zone {
+
+    top: 230px;
+    left: 70px;
+}
+
+.bow-zone {
+
+    top: 230px;
+    right: 70px;
+}
+
+.reindeer-zone {
+
+    top: 340px;
+    left: 130px;
+}
+
+.decoration {
+
+    width: 60px;
+
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 2rem;
+
+    position: absolute;
+
+    z-index: 20;
+
+    touch-action: none;
+
+    user-select: none;
+
+    cursor: grab;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.25);
+}
+
+.present {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    font-size: 4rem;
+
+    filter: blur(7px);
+
+    transition: all .4s ease;
+
+    cursor: pointer;
+}
+
+.present.revealed {
+
+    filter: none;
+
+    animation:
+        bounce .8s infinite alternate;
+}
+
+@keyframes bounce {
+
+    from {
+
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+    to {
+
+        transform:
+            translateX(-50%)
+            translateY(-8px);
+    }
+
+}
+
+.progress {
+
+    margin-top: 15px;
+
+    padding: 12px;
+
+    background:
+        rgba(255,255,255,.15);
+
+    border-radius: 10px;
+}
+
+.hidden {
+
+    display: none;
+}
+
+.complete {
+
+    margin-top: 20px;
+
+    animation:
+        glow 1s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+
+        text-shadow:
+            0 0 10px gold;
+    }
+
+    to {
+
+        text-shadow:
+            0 0 30px gold,
+            0 0 60px gold;
+    }
+
+}
+
+.reward {
+
+    margin-top: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf5,
+            #fff4cc
+        );
+
+    color: #222;
+
+    border:
+        3px dashed gold;
+
+    border-radius: 20px;
+
+    padding: 20px;
+}
+
+.sparkle {
+
+    animation:
+        sparkle .6s ease;
+}
+
+@keyframes sparkle {
+
+    0% {
+
+        transform:
+            scale(.6);
+    }
+
+    100% {
+
+        transform:
+            scale(1);
+    }
+
+}
+
+.footer {
+
+    margin-top: 25px;
+
+    color: #fff5d5;
+
+    font-weight: bold;
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Day 17 🎄</h1>
+<div class="container">
 
-    <p>
-        This surprise isn't ready yet...
-    </p>
+<div class="card">
+
+<h1>
+🎄 Day 17 🎄
+</h1>
+
+<p class="story">
+
+Oh no!<br><br>
+
+Athena pulled down all the decorations!<br>
+
+You need to fix the tree and see if there's a present hidden beneath it...
+
+</p>
+
+<div class="scene" id="scene">
+
+<img
+    src="images/dec01-tree.png"
+    class="tree"
+    alt="Tree">
+
+<div class="target star-zone"
+     data-item="star"></div>
+
+<div class="target bell-zone"
+     data-item="bell"></div>
+
+<div class="target candy-zone"
+     data-item="candy"></div>
+
+<div class="target snow-zone"
+     data-item="snow"></div>
+
+<div class="target bow-zone"
+     data-item="bow"></div>
+
+<div class="target reindeer-zone"
+     data-item="reindeer"></div>
+
+<div id="present"
+     class="present">
+
+🎁
+
+</div>
+
+</div>
+
+<div class="progress"
+     id="progress">
+
+Decorations Restored:
+0 / 6
+
+</div>
+
+<div class="complete hidden"
+     id="completion">
+
+<h2>
+✨ TREE RESTORED ✨
+</h2>
+
+<p>
+You saved our Christmas Tree!
+</p>
+
+</div>
+
+<div class="reward hidden"
+     id="reward">
+
+<h2>
+🎁 Today's Surprise 🎁
+</h2>
+
+<p>
+
+There's a prensent waiting for you under the tree!
+
+</p>
+
+</div>
+
+<div class="footer">
+
+❤️ 25 Days ❤️<br>
+of Christmas
+
+</div>
+
+</div>
+
+</div>
+
+<audio id="music">
+
+<source
+    src="audio/dec17-last.mp3"
+    type="audio/mpeg">
+
+</audio>
+
+<script>
+
+const decorations = [
+
+{
+emoji:"⭐",
+id:"star",
+x:30,
+y:450
+},
+
+{
+emoji:"🔔",
+id:"bell",
+x:90,
+y:450
+},
+
+{
+emoji:"🍭",
+id:"candy",
+x:150,
+y:450
+},
+
+{
+emoji:"❄️",
+id:"snow",
+x:210,
+y:450
+},
+
+{
+emoji:"🎀",
+id:"bow",
+x:270,
+y:450
+},
+
+{
+emoji:"🦌",
+id:"reindeer",
+x:120,
+y:385
+}
+
+];
+
+let placed = 0;
+
+const scene =
+    document.getElementById(
+        "scene"
+    );
+
+decorations.forEach(item => {
+
+    const d =
+        document.createElement(
+            "div"
+        );
+
+    d.className =
+        "decoration";
+
+    d.dataset.item =
+        item.id;
+
+    d.textContent =
+        item.emoji;
+
+    d.style.left =
+        item.x + "px";
+
+    d.style.top =
+        item.y + "px";
+
+    scene.appendChild(d);
+
+    setupDrag(d);
+
+});
+
+function setupDrag(el) {
+
+    let offsetX = 0;
+    let offsetY = 0;
+
+    function start(e) {
+
+        startMusic();
+
+        const point =
+            e.touches ?
+            e.touches[0] :
+            e;
+
+        const rect =
+            el.getBoundingClientRect();
+
+        offsetX =
+            point.clientX -
+            rect.left;
+
+        offsetY =
+            point.clientY -
+            rect.top;
+
+        document.addEventListener(
+            "mousemove",
+            move
+        );
+
+        document.addEventListener(
+            "touchmove",
+            move,
+            { passive:false }
+        );
+
+        document.addEventListener(
+            "mouseup",
+            end
+        );
+
+        document.addEventListener(
+            "touchend",
+            end
+        );
+
+    }
+
+    function move(e) {
+
+        if (e.cancelable)
+            e.preventDefault();
+
+        const point =
+            e.touches ?
+            e.touches[0] :
+            e;
+
+        const parent =
+            scene.getBoundingClientRect();
+
+        el.style.left =
+            (point.clientX -
+             parent.left -
+             offsetX) + "px";
+
+        el.style.top =
+            (point.clientY -
+             parent.top -
+             offsetY) + "px";
+
+    }
+
+    function end() {
+
+        const target =
+            document.querySelector(
+                `[data-item="${el.dataset.item}"].target`
+            );
+
+        const itemRect =
+            el.getBoundingClientRect();
+
+        const targetRect =
+            target.getBoundingClientRect();
+
+        const itemX =
+            itemRect.left +
+            itemRect.width/2;
+
+        const itemY =
+            itemRect.top +
+            itemRect.height/2;
+
+        const targetX =
+            targetRect.left +
+            targetRect.width/2;
+
+        const targetY =
+            targetRect.top +
+            targetRect.height/2;
+
+        const distance =
+            Math.hypot(
+                targetX-itemX,
+                targetY-itemY
+            );
+
+        if (distance < 50) {
+
+            el.style.left =
+                target.offsetLeft + "px";
+
+            el.style.top =
+                target.offsetTop + "px";
+
+            el.classList.add(
+                "sparkle"
+            );
+
+            el.onmousedown = null;
+            el.ontouchstart = null;
+
+            placed++;
+
+            document
+                .getElementById(
+                    "progress"
+                ).textContent =
+
+                `Decorations Restored: ${placed} / 6`;
+
+            if (placed === 6) {
+
+                finishGame();
+
+            }
+
+        }
+
+        document.removeEventListener(
+            "mousemove",
+            move
+        );
+
+        document.removeEventListener(
+            "touchmove",
+            move
+        );
+
+    }
+
+    el.addEventListener(
+        "mousedown",
+        start
+    );
+
+    el.addEventListener(
+        "touchstart",
+        start
+    );
+
+}
+
+function finishGame() {
+
+    document
+        .getElementById(
+            "completion"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+    const present =
+        document.getElementById(
+            "present"
+        );
+
+    present.classList.add(
+        "revealed"
+    );
+
+    present.addEventListener(
+        "click",
+        revealPrize
+    );
+
+}
+
+function revealPrize() {
+
+    document
+        .getElementById(
+            "reward"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+    document
+        .getElementById(
+            "reward"
+        )
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+function startMusic() {
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    if (!music.paused)
+        return;
+
+    music.volume = 0.2;
+
+    music.play()
+        .catch(() => {});
+
+}
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        if (!music)
+            return;
+
+        if (document.hidden) {
+
+            music.pause();
+
+        } else {
+
+            music.play()
+                .catch(() => {});
+
+        }
+
+    }
+);
+
+</script>
 
 </body>
+
 </html>
