@@ -1,15 +1,698 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 18 - Catch Christmas</title>
+
+<style>
+
+body {
+
+    margin: 0;
+
+    overflow: hidden;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0d1b4d,
+            #1f3b7a,
+            #274d9c
+        );
+}
+
+h1 {
+
+    margin-top: 15px;
+
+    color: #ffe082;
+
+    z-index: 10;
+
+    position: relative;
+}
+
+#score {
+
+    font-size: 1.2rem;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+
+    z-index: 10;
+
+    position: relative;
+}
+
+#game {
+
+    position: relative;
+
+    width: 100vw;
+
+    height: calc(100vh - 120px);
+
+    overflow: hidden;
+}
+
+.item {
+
+    position: absolute;
+
+    font-size: 2rem;
+
+    user-select: none;
+}
+
+#sack {
+
+    position: absolute;
+
+    bottom: 20px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 4rem;
+
+    z-index: 20;
+
+    transition:
+        transform .2s ease;
+}
+
+.snow {
+
+    position: absolute;
+
+    color: white;
+
+    opacity: .85;
+
+    animation:
+        snowfall linear;
+}
+
+@keyframes snowfall {
+
+    from {
+
+        transform:
+            translateY(-20px);
+    }
+
+    to {
+
+        transform:
+            translateY(110vh);
+    }
+
+}
+
+.hidden {
+
+    display: none;
+}
+
+#complete {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,.85);
+
+    z-index: 100;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+}
+
+.reward {
+
+    margin-top: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf5,
+            #fff4cc
+        );
+
+    color: #222;
+
+    border:
+        3px dashed gold;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    max-width: 400px;
+}
+
+.reveal {
+
+    margin-top: 20px;
+
+    padding: 14px 24px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.footer {
+
+    margin-top: 15px;
+
+    color: #ffe082;
+
+    font-weight: bold;
+}
+
+.sparkle {
+
+    position: absolute;
+
+    pointer-events: none;
+
+    animation:
+        pop .5s forwards;
+}
+
+@keyframes pop {
+
+    from {
+
+        transform: scale(.5);
+
+        opacity: 1;
+    }
+
+    to {
+
+        transform: scale(1.6);
+
+        opacity: 0;
+    }
+
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Day 18 🎄</h1>
+<h1>
+🎁 Day 18 🎁
+</h1>
+
+<div id="score">
+
+Presents Saved:
+0 / 15
+
+</div>
+
+<div id="game">
+
+<div id="sack">
+🧺
+</div>
+
+<div
+    id="complete"
+    class="hidden">
+
+    <h2>
+        🎄 CHRISTMAS SAVED 🎄
+    </h2>
 
     <p>
-        This surprise isn't ready yet...
+
+        You rescued enough presents
+        for Christmas morning!
+
     </p>
 
+    <button
+        class="reveal"
+        onclick="revealPrize()">
+
+        🎁 Open Santa's Sack 🎁
+
+    </button>
+
+    <div
+        id="reward"
+        class="reward hidden">
+
+        <h3>
+
+            Today's Surprise
+
+        </h3>
+
+        <p>
+
+            🥐 Breakfast 🥓<br>
+            is on me!<br>
+
+        </p>
+
+    </div>
+
+    <div class="footer">
+
+        ❤️ 25 Days ❤️<br>
+        of Christmas
+
+    </div>
+
+</div>
+
+</div>
+
+<audio id="music">
+
+    <source
+        src="audio/dec18-last.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+<script>
+
+const game =
+    document.getElementById(
+        "game"
+    );
+
+const sack =
+    document.getElementById(
+        "sack"
+    );
+
+let score = 0;
+
+let gameRunning = true;
+
+const target = 15;
+
+const goodItems = [
+
+    "🎁",
+    "❤️",
+    "⭐",
+    "🔔"
+
+];
+
+function startMusic() {
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    if (!music.paused)
+        return;
+
+    music.volume = 0.2;
+
+    music.play()
+        .catch(() => {});
+}
+
+document.addEventListener(
+    "pointerdown",
+    startMusic,
+    { once:true }
+);
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        if (document.hidden) {
+
+            music.pause();
+
+        } else {
+
+            music.play()
+                .catch(() => {});
+        }
+
+    }
+);
+
+function moveSack(x) {
+
+    const gameRect =
+        game.getBoundingClientRect();
+
+    let left =
+        x -
+        gameRect.left;
+
+    left =
+        Math.max(
+            40,
+            Math.min(
+                left,
+                gameRect.width - 40
+            )
+        );
+
+    sack.style.left =
+        left + "px";
+
+}
+
+document.addEventListener(
+    "mousemove",
+    e => moveSack(
+        e.clientX
+    )
+);
+
+document.addEventListener(
+    "touchmove",
+    e => {
+
+        moveSack(
+            e.touches[0]
+             .clientX
+        );
+
+    },
+    { passive:true }
+);
+
+function updateScore() {
+
+    document
+        .getElementById(
+            "score"
+        )
+        .textContent =
+
+        `Presents Saved: ${score} / ${target}`;
+
+    if (score >= 5) {
+
+        sack.style.fontSize =
+            "5rem";
+    }
+
+    if (score >= 10) {
+
+        sack.style.fontSize =
+            "6rem";
+    }
+
+    if (score >= target) {
+
+        finishGame();
+
+    }
+
+}
+
+function sparkle(x,y) {
+
+    const s =
+        document.createElement(
+            "div"
+        );
+
+    s.className =
+        "sparkle";
+
+    s.textContent =
+        "✨";
+
+    s.style.left =
+        x + "px";
+
+    s.style.top =
+        y + "px";
+
+    game.appendChild(s);
+
+    setTimeout(
+        () => s.remove(),
+        500
+    );
+}
+
+function spawnItem() {
+
+    if (!gameRunning)
+        return;
+
+    const item =
+        document.createElement(
+            "div"
+        );
+
+    item.className =
+        "item";
+
+    const isCoal =
+        Math.random() < 0.2;
+
+    item.textContent =
+        isCoal
+        ? "⚫"
+        : goodItems[
+            Math.floor(
+                Math.random() *
+                goodItems.length
+            )
+        ];
+
+    item.dataset.coal =
+        isCoal;
+
+    let x =
+        Math.random() *
+        (window.innerWidth - 40);
+
+    let y = -50;
+
+    item.style.left =
+        x + "px";
+
+    item.style.top =
+        y + "px";
+
+    game.appendChild(
+        item
+    );
+
+    let speed =
+        score < 5
+            ? 3
+            : score < 10
+                ? 4
+                : 5;
+
+    const fall =
+        setInterval(() => {
+
+            if (!gameRunning) {
+
+                clearInterval(
+                    fall
+                );
+
+                return;
+            }
+
+            y += speed;
+
+            item.style.top =
+                y + "px";
+
+            const itemRect =
+                item
+                .getBoundingClientRect();
+
+            const sackRect =
+                sack
+                .getBoundingClientRect();
+
+            if (
+
+                itemRect.bottom >=
+                sackRect.top &&
+
+                itemRect.left <
+                sackRect.right &&
+
+                itemRect.right >
+                sackRect.left
+
+            ) {
+
+                if (
+                    item.dataset.coal ===
+                    "true"
+                ) {
+
+                    score =
+                        Math.max(
+                            0,
+                            score - 1
+                        );
+
+                } else {
+
+                    score++;
+
+                    sparkle(
+                        itemRect.left,
+                        itemRect.top
+                    );
+
+                }
+
+                updateScore();
+
+                clearInterval(
+                    fall
+                );
+
+                item.remove();
+
+            }
+
+            if (
+                y >
+                window.innerHeight
+            ) {
+
+                clearInterval(
+                    fall
+                );
+
+                item.remove();
+            }
+
+        },16);
+
+}
+
+function finishGame() {
+
+    gameRunning =
+        false;
+
+    document
+        .getElementById(
+            "complete"
+        )
+        .classList.remove(
+            "hidden"
+        );
+}
+
+function revealPrize() {
+
+    document
+        .getElementById(
+            "reward"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+}
+
+setInterval(
+    spawnItem,
+    900
+);
+
+setInterval(() => {
+
+    const snow =
+        document.createElement(
+            "div"
+        );
+
+    snow.className =
+        "snow";
+
+    snow.textContent =
+        "❄";
+
+    snow.style.left =
+        Math.random() *
+        100 + "vw";
+
+    snow.style.fontSize =
+        (10 +
+         Math.random() * 15)
+        + "px";
+
+    const duration =
+        6 +
+        Math.random() * 4;
+
+    snow.style.animationDuration =
+        duration + "s";
+
+    game.appendChild(
+        snow
+    );
+
+    setTimeout(
+        () => snow.remove(),
+        duration * 1000
+    );
+
+}, 300);
+
+</script>
+
 </body>
+
 </html>
