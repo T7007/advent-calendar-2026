@@ -514,12 +514,40 @@ function setupDrag(el) {
     function start(e) {
 
         if (
-            el.dataset.completed
-        )
+            el.dataset.completed ===
+            "true"
+        ) {
             return;
+        }
+          
+        if (
+            distance < 50 &&
+            !el.dataset.completed
+        ) {
                 
         startMusic();
 
+          el.style.left =
+              target.offsetLeft + "px";
+      
+          el.style.top =
+              target.offsetTop + "px";
+      
+          el.classList.add(
+              "sparkle"
+          );
+
+          el.style.zIndex =
+              "5";
+              
+          el.dataset.completed =
+              "true";
+
+          el.style.cursor =
+              "default";
+              
+          placed++;
+              
         const point =
             e.touches ?
             e.touches[0] :
@@ -619,10 +647,10 @@ function setupDrag(el) {
                 targetY-itemY
             );
 
-       if (
-           distance < 50 &&
-           !el.dataset.completed
-       ) {
+        if (
+            distance < 50 &&
+            !el.dataset.completed
+        ) {
              
             el.style.left =
                 target.offsetLeft + "px";
