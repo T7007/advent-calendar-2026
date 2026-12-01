@@ -161,33 +161,30 @@ h1 {
         0 3px 10px rgba(0,0,0,.25);
 
     transition:
-        background-color .6s ease,
-        box-shadow .6s ease,
-        transform .3s ease;
-    
-}
-
-.decoration.placed {
-
-    background:
-        rgba(255,255,0,0);
-
-    box-shadow:
-        0 0 0 rgba(255,255,0,0);
-
-    transform: scale(1);
+        background-color 1.5s ease,
+        box-shadow 1.5s ease,
+        transform .6s ease;
 }
 
 .decoration.locked {
 
-    background:
-        #ffff00;
+    background: #ffff00;
 
     box-shadow:
-        0 0 25px #faff00,
-        0 0 50px #faff00;
+        0 0 20px #ffff00,
+        0 0 40px #ffff00,
+        0 0 60px #ffff00;
 
     transform: scale(1.15);
+}
+
+.decoration.placed {
+
+    background: rgba(255,255,0,0);
+
+    box-shadow: none;
+
+    transform: scale(1);
 }
     
 .present {
@@ -638,21 +635,11 @@ document
             el.classList.add(
                 "locked"
             );
-
-            setTimeout(() => {
-            
-                el.classList.add(
-                    "placed"
-                );
-            
-            }, 400);
             
             setTimeout(() => {
-            
-                el.style.transform =
-                    "scale(1)";
-            
-            }, 300);
+                el.classList.remove("locked");
+                el.classList.add("placed");
+            }, 800);
             
             el.style.cursor =
                 "default";
