@@ -263,7 +263,7 @@ h1 {
       
 <div id="score">
 
-Catch good stuff, avoid coal! : 
+Catch good stuff, avoid coal: 
 0 / 15
 
 </div>
@@ -462,8 +462,11 @@ function updateScore() {
         )
         .textContent =
 
-        `Presents Saved: ${score} / ${target}`;
+        `Catch good stuff, avoid coal: ${score} / ${target}`;
 
+    const sackImg =
+        sack.querySelector("img");
+      
     if (score >= 5) {
 
           sackImg.style.width =
