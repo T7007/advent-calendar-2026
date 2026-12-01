@@ -349,6 +349,27 @@ Major Achievement:
 
 ---
 
+## Day 17 - Rescue the Christmas Tree
+
+Game Type:
+Drag-and-drop restoration puzzle
+
+Features:
+
+- Mobile-first touch dragging
+- Ornament snapping
+- Decoration locking
+- Christmas magic placement effect
+- Hidden prize reveal
+- Tree restoration mechanic
+
+Notable Enhancement:
+
+Decorations flash bright gold when correctly
+placed, then fade naturally into the tree.
+
+---
+
 # Repository Enhancements
 
 ## Added
