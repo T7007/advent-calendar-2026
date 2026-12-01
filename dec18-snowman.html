@@ -401,6 +401,9 @@ document.addEventListener(
 
 function moveSack(x) {
 
+    if (!gameRunning)
+        return;
+      
     const gameRect =
         game.getBoundingClientRect();
 
@@ -642,6 +645,10 @@ function finishGame() {
     gameRunning =
         false;
 
+    sack.classList.add(
+        "hidden"
+    );
+      
     document
         .getElementById(
             "complete"
