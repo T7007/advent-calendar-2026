@@ -87,12 +87,26 @@ h1 {
 
     transform: translateX(-50%);
 
-    font-size: 4rem;
-
     z-index: 20;
+}
+
+#sack img {
+
+    width: 90px;
+
+    height: auto;
+
+    display: block;
+
+    pointer-events: none;
 
     transition:
         transform .2s ease;
+
+    filter:
+        drop-shadow(
+            0 4px 8px rgba(0,0,0,.3)
+        );      
 }
 
 .snow {
@@ -257,7 +271,9 @@ Catch good stuff, avoid coal! :
 <div id="game">
 
 <div id="sack">
-🧺
+    <img
+        src="images/sack.png"
+        alt="Santa's Sack">
 </div>
 
 <div
@@ -450,14 +466,14 @@ function updateScore() {
 
     if (score >= 5) {
 
-        sack.style.fontSize =
-            "5rem";
+          sackImg.style.width =
+              "110px";
     }
 
     if (score >= 10) {
 
-        sack.style.fontSize =
-            "6rem";
+          sackImg.style.width =
+              "130px";
     }
 
     if (score >= target) {
