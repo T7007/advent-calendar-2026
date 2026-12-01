@@ -159,6 +159,15 @@ h1 {
 
     box-shadow:
         0 3px 10px rgba(0,0,0,.25);
+
+    .decoration {
+    
+        transition:
+            background .4s ease,
+            box-shadow .4s ease,
+            transform .3s ease;
+    }
+    
 }
 
 .present {
@@ -298,7 +307,7 @@ Oh no!<br>
 
 Athena pulled down all the tree decorations!<br><br>
 
-Carefully place the decorations back where they need to go and see if you can find the present beneath the tree for you...
+Carefully lock the decorations back into their places and see if you can find the present beneath the tree...
 
 </p>
 
@@ -592,7 +601,7 @@ document
             );
 
         if (
-            distance < 50 &&
+            distance < 100 &&
             el.dataset.completed !==
             "true"
         ) {
@@ -606,6 +615,22 @@ document
             el.dataset.completed =
                 "true";
 
+            el.style.background =
+                "rgba(255,255,255,0)";
+            
+            el.style.boxShadow =
+                "none";
+            
+            el.style.transform =
+                "scale(1.1)";
+
+            setTimeout(() => {
+            
+                el.style.transform =
+                    "scale(1)";
+            
+            }, 300);
+            
             el.style.cursor =
                 "default";
 
