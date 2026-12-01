@@ -328,7 +328,7 @@ h1 {
 
 Oh no!<br><br>
 
-Athena pulled down all the decorations!<br>
+Athena pulled down all the tree decorations!<br>
 
 You need to fix the tree and see if there's a present hidden beneath it...
 
@@ -519,13 +519,13 @@ function setupDrag(el) {
         ) {
             return;
         }
+        
+        startMusic();
           
         if (
             distance < 50 &&
             !el.dataset.completed
         ) {
-                
-        startMusic();
 
           el.style.left =
               target.offsetLeft + "px";
@@ -612,87 +612,94 @@ function setupDrag(el) {
 
     }
 
-    function end() {
-
-        const target =
-            document.querySelector(
-                `[data-item="${el.dataset.item}"].target`
-            );
-
-        const itemRect =
-            el.getBoundingClientRect();
-
-        const targetRect =
-            target.getBoundingClientRect();
-
-        const itemX =
-            itemRect.left +
-            itemRect.width/2;
-
-        const itemY =
-            itemRect.top +
-            itemRect.height/2;
-
-        const targetX =
-            targetRect.left +
-            targetRect.width/2;
-
-        const targetY =
-            targetRect.top +
-            targetRect.height/2;
-
-        const distance =
-            Math.hypot(
-                targetX-itemX,
-                targetY-itemY
-            );
-
-        if (
-            distance < 50 &&
-            !el.dataset.completed
-        ) {
-             
-            el.style.left =
-                target.offsetLeft + "px";
-
-            el.style.top =
-                target.offsetTop + "px";
-
-            el.classList.add(
-                "sparkle"
-            );
-
-            el.onmousedown = null;
-            el.ontouchstart = null;
-
-            placed++;
-
-            document
-                .getElementById(
-                    "progress"
-                ).textContent =
-
-                `Decorations Restored: ${placed} / 6`;
-
-            if (placed === 6) {
-
-                finishGame();
-
-            }
-
-        }
-
-        document.removeEventListener(
-            "mousemove",
-            move
-        );
-
-        document.removeEventListener(
-            "touchmove",
-            move
-        );
-
-    }
+      function end() {
+      
+          const target =
+              document.querySelector(
+                  `[data-item="${el.dataset.item}"].target`
+              );
+      
+          const itemRect =
+              el.getBoundingClientRect();
+      
+          const targetRect =
+              target.getBoundingClientRect();
+      
+          const itemX =
+              itemRect.left +
+              itemRect.width / 2;
+      
+          const itemY =
+              itemRect.top +
+              itemRect.height / 2;
+      
+          const targetX =
+              targetRect.left +
+              targetRect.width / 2;
+      
+          const targetY =
+              targetRect.top +
+              targetRect.height / 2;
+      
+          const distance =
+              Math.hypot(
+                  targetX - itemX,
+                  targetY - itemY
+              );
+      
+          if (
+              distance < 50 &&
+              el.dataset.completed !== "true"
+          ) {
+      
+              el.style.left =
+                  target.offsetLeft + "px";
+      
+              el.style.top =
+                  target.offsetTop + "px";
+      
+              el.classList.add(
+                  "sparkle"
+              );
+      
+              el.dataset.completed =
+                  "true";
+      
+              el.style.zIndex =
+                  "5";
+      
+              el.style.cursor =
+                  "default";
+      
+              placed++;
+      
+              document
+                  .getElementById(
+                      "progress"
+                  )
+                  .textContent =
+      
+                  `Decorations Restored: ${placed} / 6`;
+      
+              if (placed === 6) {
+      
+                  finishGame();
+      
+              }
+      
+          }
+      
+          document.removeEventListener(
+              "mousemove",
+              move
+          );
+      
+          document.removeEventListener(
+              "touchmove",
+              move
+          );
+      
+      }
 
     el.addEventListener(
         "mousedown",
