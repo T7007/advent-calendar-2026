@@ -4,18 +4,15 @@
 <head>
 
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<title>Day 17 - Rescue The Tree</title>
+<title>Day 17 - Rescue The Christmas Tree</title>
 
 <style>
 
 body {
 
     margin: 0;
-
     min-height: 100vh;
 
     font-family: Arial, sans-serif;
@@ -31,8 +28,6 @@ body {
             #6d4c41,
             #8d6e63
         );
-
-    overflow-x: hidden;
 }
 
 .container {
@@ -49,16 +44,16 @@ body {
     background:
         rgba(255,255,255,.12);
 
-    backdrop-filter: blur(4px);
-
     border-radius: 20px;
 
     padding: 20px;
+
+    backdrop-filter: blur(4px);
 }
 
 h1 {
 
-    color: #fff5d5;
+    color: #fff4d6;
 }
 
 .story {
@@ -72,9 +67,9 @@ h1 {
 
     width: 320px;
 
-    height: 520px;
+    height: 550px;
 
-    margin: 15px auto;
+    margin: 20px auto;
 }
 
 .tree {
@@ -97,39 +92,36 @@ h1 {
     position: absolute;
 
     width: 60px;
-
     height: 60px;
-
-    border-radius: 50%;
 }
 
 .star-zone {
 
-    top: 15px;
+    top: 20px;
     left: 130px;
 }
 
 .bell-zone {
 
     top: 120px;
-    left: 80px;
+    left: 85px;
 }
 
 .candy-zone {
 
     top: 120px;
-    right: 80px;
+    right: 85px;
 }
 
 .snow-zone {
 
-    top: 230px;
+    top: 240px;
     left: 70px;
 }
 
 .bow-zone {
 
-    top: 230px;
+    top: 240px;
     right: 70px;
 }
 
@@ -141,51 +133,49 @@ h1 {
 
 .decoration {
 
+    position: absolute;
+
     width: 60px;
-
     height: 60px;
-
-    border-radius: 50%;
-
-    background: white;
 
     display: flex;
 
     justify-content: center;
-
     align-items: center;
+
+    background: white;
+
+    border-radius: 50%;
 
     font-size: 2rem;
 
-    position: absolute;
-
     z-index: 20;
+
+    cursor: grab;
 
     touch-action: none;
 
     user-select: none;
 
-    cursor: grab;
-
     box-shadow:
-        0 2px 8px rgba(0,0,0,.25);
+        0 3px 10px rgba(0,0,0,.25);
 }
 
 .present {
 
     position: absolute;
 
-    left: 50%;
-
     bottom: 0;
+
+    left: 50%;
 
     transform: translateX(-50%);
 
     font-size: 4rem;
 
-    filter: blur(7px);
+    filter: blur(8px);
 
-    transition: all .4s ease;
+    transition: all .5s ease;
 
     cursor: pointer;
 }
@@ -195,7 +185,7 @@ h1 {
     filter: none;
 
     animation:
-        bounce .8s infinite alternate;
+        bounce .7s infinite alternate;
 }
 
 @keyframes bounce {
@@ -218,14 +208,14 @@ h1 {
 
 .progress {
 
-    margin-top: 15px;
-
     padding: 12px;
 
     background:
         rgba(255,255,255,.15);
 
-    border-radius: 10px;
+    border-radius: 12px;
+
+    margin-top: 15px;
 }
 
 .hidden {
@@ -276,38 +266,16 @@ h1 {
 
     border-radius: 20px;
 
-    padding: 20px;
-}
-
-.sparkle {
-
-    animation:
-        sparkle .6s ease;
-}
-
-@keyframes sparkle {
-
-    0% {
-
-        transform:
-            scale(.6);
-    }
-
-    100% {
-
-        transform:
-            scale(1);
-    }
-
+    padding: 25px;
 }
 
 .footer {
 
     margin-top: 25px;
 
-    color: #fff5d5;
-
     font-weight: bold;
+
+    color: #fff4d6;
 }
 
 </style>
@@ -334,33 +302,77 @@ You need to fix the tree and see if there's a present hidden beneath it...
 
 </p>
 
-<div class="scene" id="scene">
+<div id="scene" class="scene">
 
 <img
     src="images/dec01-tree.png"
     class="tree"
-    alt="Tree">
+    alt="Christmas Tree">
 
-<div class="target star-zone"
-     data-item="star"></div>
+<div class="target star-zone" data-item="star"></div>
+<div class="target bell-zone" data-item="bell"></div>
+<div class="target candy-zone" data-item="candy"></div>
+<div class="target snow-zone" data-item="snow"></div>
+<div class="target bow-zone" data-item="bow"></div>
+<div class="target reindeer-zone" data-item="reindeer"></div>
 
-<div class="target bell-zone"
-     data-item="bell"></div>
+<div
+    class="decoration"
+    data-item="star"
+    style="left:20px; top:440px;">
 
-<div class="target candy-zone"
-     data-item="candy"></div>
+⭐
 
-<div class="target snow-zone"
-     data-item="snow"></div>
+</div>
 
-<div class="target bow-zone"
-     data-item="bow"></div>
+<div
+    class="decoration"
+    data-item="bell"
+    style="left:80px; top:440px;">
 
-<div class="target reindeer-zone"
-     data-item="reindeer"></div>
+🔔
 
-<div id="present"
-     class="present">
+</div>
+
+<div
+    class="decoration"
+    data-item="candy"
+    style="left:140px; top:440px;">
+
+🍭
+
+</div>
+
+<div
+    class="decoration"
+    data-item="snow"
+    style="left:200px; top:440px;">
+
+❄️
+
+</div>
+
+<div
+    class="decoration"
+    data-item="bow"
+    style="left:260px; top:440px;">
+
+🎀
+
+</div>
+
+<div
+    class="decoration"
+    data-item="reindeer"
+    style="left:110px; top:380px;">
+
+🦌
+
+</div>
+
+<div
+    id="present"
+    class="present">
 
 🎁
 
@@ -368,19 +380,20 @@ You need to fix the tree and see if there's a present hidden beneath it...
 
 </div>
 
-<div class="progress"
-     id="progress">
+<div
+    id="progress"
+    class="progress">
 
-Decorations Restored:
-0 / 6
+Decorations Restored: 0 / 6
 
 </div>
 
-<div class="complete hidden"
-     id="completion">
+<div
+    id="completion"
+    class="complete hidden">
 
 <h2>
-✨ TREE RESTORED ✨
+✨ TREE FIXED ✨
 </h2>
 
 <p>
@@ -389,8 +402,9 @@ You saved our Christmas Tree!
 
 </div>
 
-<div class="reward hidden"
-     id="reward">
+<div
+    id="reward"
+    class="reward hidden">
 
 <h2>
 🎁 Today's Surprise 🎁
@@ -398,7 +412,7 @@ You saved our Christmas Tree!
 
 <p>
 
-There's a prensent waiting for you under the tree!
+There's a present waiting for you under the tree!
 
 </p>
 
@@ -425,88 +439,54 @@ of Christmas
 
 <script>
 
-const decorations = [
-
-{
-emoji:"⭐",
-id:"star",
-x:30,
-y:450
-},
-
-{
-emoji:"🔔",
-id:"bell",
-x:90,
-y:450
-},
-
-{
-emoji:"🍭",
-id:"candy",
-x:150,
-y:450
-},
-
-{
-emoji:"❄️",
-id:"snow",
-x:210,
-y:450
-},
-
-{
-emoji:"🎀",
-id:"bow",
-x:270,
-y:450
-},
-
-{
-emoji:"🦌",
-id:"reindeer",
-x:120,
-y:385
-}
-
-];
-
 let placed = 0;
 
-const scene =
-    document.getElementById(
-        "scene"
-    );
+function startMusic() {
 
-decorations.forEach(item => {
-
-    const d =
-        document.createElement(
-            "div"
+    const music =
+        document.getElementById(
+            "music"
         );
 
-    d.className =
-        "decoration";
+    if (!music.paused)
+        return;
 
-    d.dataset.item =
-        item.id;
+    music.volume = 0.2;
 
-    d.textContent =
-        item.emoji;
+    music.play()
+        .catch(() => {});
+}
 
-    d.style.left =
-        item.x + "px";
+document.addEventListener(
+    "visibilitychange",
+    () => {
 
-    d.style.top =
-        item.y + "px";
+        const music =
+            document.getElementById(
+                "music"
+            );
 
-    scene.appendChild(d);
+        if (!music)
+            return;
 
-    setupDrag(d);
+        if (document.hidden) {
 
-});
+            music.pause();
 
-function setupDrag(el) {
+        } else {
+
+            music.play()
+                .catch(() => {});
+        }
+
+    }
+);
+
+document
+.querySelectorAll(
+    ".decoration"
+)
+.forEach(el => {
 
     let offsetX = 0;
     let offsetY = 0;
@@ -519,35 +499,9 @@ function setupDrag(el) {
         ) {
             return;
         }
-        
+
         startMusic();
-          
-        if (
-            distance < 50 &&
-            !el.dataset.completed
-        ) {
 
-          el.style.left =
-              target.offsetLeft + "px";
-      
-          el.style.top =
-              target.offsetTop + "px";
-      
-          el.classList.add(
-              "sparkle"
-          );
-
-          el.style.zIndex =
-              "5";
-              
-          el.dataset.completed =
-              "true";
-
-          el.style.cursor =
-              "default";
-              
-          placed++;
-              
         const point =
             e.touches ?
             e.touches[0] :
@@ -584,9 +538,8 @@ function setupDrag(el) {
             "touchend",
             end
         );
-
     }
-      
+
     function move(e) {
 
         if (e.cancelable)
@@ -597,109 +550,98 @@ function setupDrag(el) {
             e.touches[0] :
             e;
 
+        const scene =
+            document.getElementById(
+                "scene"
+            );
+
         const parent =
             scene.getBoundingClientRect();
 
         el.style.left =
-            (point.clientX -
-             parent.left -
-             offsetX) + "px";
+            (
+                point.clientX -
+                parent.left -
+                offsetX
+            ) + "px";
 
         el.style.top =
-            (point.clientY -
-             parent.top -
-             offsetY) + "px";
-
+            (
+                point.clientY -
+                parent.top -
+                offsetY
+            ) + "px";
     }
 
-      function end() {
-      
-          const target =
-              document.querySelector(
-                  `[data-item="${el.dataset.item}"].target`
-              );
-      
-          const itemRect =
-              el.getBoundingClientRect();
-      
-          const targetRect =
-              target.getBoundingClientRect();
-      
-          const itemX =
-              itemRect.left +
-              itemRect.width / 2;
-      
-          const itemY =
-              itemRect.top +
-              itemRect.height / 2;
-      
-          const targetX =
-              targetRect.left +
-              targetRect.width / 2;
-      
-          const targetY =
-              targetRect.top +
-              targetRect.height / 2;
-      
-          const distance =
-              Math.hypot(
-                  targetX - itemX,
-                  targetY - itemY
-              );
-      
-          if (
-              distance < 50 &&
-              el.dataset.completed !== "true"
-          ) {
-      
-              el.style.left =
-                  target.offsetLeft + "px";
-      
-              el.style.top =
-                  target.offsetTop + "px";
-      
-              el.classList.add(
-                  "sparkle"
-              );
-      
-              el.dataset.completed =
-                  "true";
-      
-              el.style.zIndex =
-                  "5";
-      
-              el.style.cursor =
-                  "default";
-      
-              placed++;
-      
-              document
-                  .getElementById(
-                      "progress"
-                  )
-                  .textContent =
-      
-                  `Decorations Restored: ${placed} / 6`;
-      
-              if (placed === 6) {
-      
-                  finishGame();
-      
-              }
-      
-          }
-      
-          document.removeEventListener(
-              "mousemove",
-              move
-          );
-      
-          document.removeEventListener(
-              "touchmove",
-              move
-          );
-      
-      }
+    function end() {
+
+        const target =
+            document.querySelector(
+                `.target[data-item="${el.dataset.item}"]`
+            );
+
+        const itemRect =
+            el.getBoundingClientRect();
+
+        const targetRect =
+            target.getBoundingClientRect();
+
+        const distance =
+            Math.hypot(
+                (itemRect.left + 30) -
+                (targetRect.left + 30),
+
+                (itemRect.top + 30) -
+                (targetRect.top + 30)
+            );
+
+        if (
+            distance < 50 &&
+            el.dataset.completed !==
+            "true"
+        ) {
+
+            el.style.left =
+                target.offsetLeft + "px";
+
+            el.style.top =
+                target.offsetTop + "px";
+
+            el.dataset.completed =
+                "true";
+
+            el.style.cursor =
+                "default";
+
+            el.style.zIndex =
+                "5";
+
+            placed++;
+
+            document
+                .getElementById(
+                    "progress"
+                )
+                .textContent =
+
+                `Decorations Restored: ${placed} / 6`;
+
+            if (placed === 6) {
+
+                finishGame();
+            }
+        }
+
+        document.removeEventListener(
+            "mousemove",
+            move
+        );
+
+        document.removeEventListener(
+            "touchmove",
+            move
+        );
+    }
 
     el.addEventListener(
         "mousedown",
@@ -711,7 +653,7 @@ function setupDrag(el) {
         start
     );
 
-}
+});
 
 function finishGame() {
 
@@ -736,7 +678,6 @@ function finishGame() {
         "click",
         revealPrize
     );
-
 }
 
 function revealPrize() {
@@ -756,51 +697,7 @@ function revealPrize() {
         .scrollIntoView({
             behavior:"smooth"
         });
-
 }
-
-function startMusic() {
-
-    const music =
-        document.getElementById(
-            "music"
-        );
-
-    if (!music.paused)
-        return;
-
-    music.volume = 0.2;
-
-    music.play()
-        .catch(() => {});
-
-}
-
-document.addEventListener(
-    "visibilitychange",
-    () => {
-
-        const music =
-            document.getElementById(
-                "music"
-            );
-
-        if (!music)
-            return;
-
-        if (document.hidden) {
-
-            music.pause();
-
-        } else {
-
-            music.play()
-                .catch(() => {});
-
-        }
-
-    }
-);
 
 </script>
 
