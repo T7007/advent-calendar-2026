@@ -183,6 +183,47 @@ h1 {
     font-weight: bold;
 }
 
+#fireworks {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 100;
+}
+
+.firework {
+
+    position: absolute;
+
+    font-size: 2rem;
+
+    animation:
+        explode 2s forwards;
+}
+
+@keyframes explode {
+
+    0% {
+
+        opacity: 1;
+
+        transform:
+            scale(.5);
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            scale(2);
+    }
+
+}
+      
 </style>
 
 </head>
@@ -261,7 +302,7 @@ Progress:
             class="hotspot"
             style="
                 top: 48%;
-                left: 35%;
+                left: 34%;
                 width: 10%;
                 height: 12%;
             "
@@ -289,8 +330,8 @@ Progress:
         <div
             class="hotspot"
             style="
-                top: 10%;
-                left: 80%;
+                top: 11%;
+                left: 78%;
                 width: 10%;
                 height: 12%;
             "
@@ -302,16 +343,8 @@ Progress:
 </div>
 
 <div
-    id="next"
+    id="fireworks"
     class="hidden">
-
-    <button
-        class="next-button"
-        onclick="nextRound()">
-
-        Continue ➜
-
-    </button>
 
 </div>
 
@@ -409,6 +442,59 @@ document.addEventListener(
     }
 );
 
+function launchFireworks() {
+
+    const container =
+        document.getElementById(
+            "fireworks"
+        );
+
+    container.classList.remove(
+        "hidden"
+    );
+
+    for (
+        let i = 0;
+        i < 15;
+        i++
+    ) {
+
+        const fw =
+            document.createElement(
+                "div"
+            );
+
+        fw.className =
+            "firework";
+
+        fw.textContent =
+            ["✨","⭐","💖"][
+                Math.floor(
+                    Math.random() * 3
+                )
+            ];
+
+        fw.style.left =
+            Math.random() *
+            100 + "%";
+
+        fw.style.top =
+            Math.random() *
+            60 + "%";
+
+        container.appendChild(
+            fw
+        );
+
+        setTimeout(
+            () => fw.remove(),
+            2000
+        );
+
+    }
+
+}
+      
 function foundDolly(
     round,
     hotspot
@@ -418,13 +504,12 @@ function foundDolly(
         "found"
     );
 
-    document
-        .getElementById(
-            "next"
-        )
-        .classList.remove(
-            "hidden"
-        );
+    launchFireworks();
+
+    setTimeout(
+        nextRound,
+        3000
+    );
 
 }
 
