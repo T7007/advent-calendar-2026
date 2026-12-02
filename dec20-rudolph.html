@@ -1,15 +1,623 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 20 - Find Rudolph</title>
+
+<style>
+
+body {
+
+    margin: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #071126,
+            #12254c,
+            #1f3b7a
+        );
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    text-align: center;
+
+    overflow-x: hidden;
+}
+
+.container {
+
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 20px;
+}
+
+.card {
+
+    background:
+        rgba(255,255,255,.08);
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    backdrop-filter: blur(3px);
+}
+
+h1 {
+
+    color: #ffe082;
+}
+
+.lights {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.bulb {
+
+    width: 18px;
+    height: 18px;
+
+    border-radius: 50%;
+
+    animation:
+        twinkle 1.2s infinite alternate;
+}
+
+.red {
+    background: #ff5252;
+}
+
+.green {
+    background: #4caf50;
+}
+
+.yellow {
+    background: #ffeb3b;
+}
+
+.blue {
+    background: #40c4ff;
+}
+
+@keyframes twinkle {
+
+    from {
+
+        opacity: .4;
+    }
+
+    to {
+
+        opacity: 1;
+
+        box-shadow:
+            0 0 15px currentColor;
+    }
+
+}
+
+.checklist {
+
+    margin: 20px auto;
+
+    max-width: 350px;
+
+    text-align: left;
+
+    background:
+        rgba(255,255,255,.12);
+
+    border-radius: 12px;
+
+    padding: 12px;
+}
+
+.checklist div {
+
+    padding: 4px;
+}
+
+.image-container {
+
+    position: relative;
+
+    display: inline-block;
+
+    max-width: 100%;
+}
+
+.scene {
+
+    max-width: 100%;
+
+    border-radius: 15px;
+}
+
+.hotspot {
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    z-index: 20;
+
+    cursor: pointer;
+
+    border: none;
+
+    background: transparent;
+}
+
+.hotspot.found {
+
+    border: 5px solid gold;
+
+    background:
+        rgba(255,215,0,.2);
+
+    animation:
+        glow 1s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+
+        box-shadow:
+            0 0 10px gold;
+    }
+
+    to {
+
+        box-shadow:
+            0 0 25px gold,
+            0 0 50px gold;
+    }
+
+}
+
+#darkness {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        rgba(0,0,0,.95);
+
+    pointer-events: none;
+
+    z-index: 10;
+}
+
+.hidden {
+
+    display: none;
+}
+
+.complete {
+
+    margin-top: 25px;
+
+    animation:
+        celebrate 1s infinite alternate;
+}
+
+@keyframes celebrate {
+
+    from {
+
+        text-shadow:
+            0 0 10px white;
+    }
+
+    to {
+
+        text-shadow:
+            0 0 20px gold,
+            0 0 40px gold;
+    }
+
+}
+
+.footer {
+
+    margin-top: 20px;
+
+    font-weight: bold;
+
+    color: #ffe082;
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Day 20 🎄</h1>
+<div class="container">
 
-    <p>
-        This surprise isn't ready yet...
-    </p>
+<div class="card">
+
+<h1>
+🦌 Day 20 🦌
+</h1>
+
+<p>
+
+Use your torch to search the scene.
+
+Find Rudolph and the four hidden Christmas items.
+
+</p>
+
+<div class="lights">
+
+<div class="bulb red"></div>
+<div class="bulb green"></div>
+<div class="bulb yellow"></div>
+<div class="bulb blue"></div>
+<div class="bulb red"></div>
+<div class="bulb green"></div>
+
+</div>
+
+<div class="checklist">
+
+<div id="star-item">
+⬜ Star
+</div>
+
+<div id="bell-item">
+⬜ Bell
+</div>
+
+<div id="candy-item">
+⬜ Candy Cane
+</div>
+
+<div id="present-item">
+⬜ Present
+</div>
+
+<div id="rudolph-item">
+⬜ Rudolph
+</div>
+
+</div>
+
+<div class="image-container"
+     id="scene-container">
+
+<img
+    src="images/dec20-rudolph.jpg"
+    class="scene"
+    id="scene">
+
+<div id="darkness"></div>
+
+<!-- POSITION THESE LATER -->
+
+<div
+    class="hotspot"
+    style="
+        top:20%;
+        left:25%;
+        width:10%;
+        height:10%;
+    "
+    data-name="star">
+</div>
+
+<div
+    class="hotspot"
+    style="
+        top:45%;
+        left:65%;
+        width:10%;
+        height:10%;
+    "
+    data-name="bell">
+</div>
+
+<div
+    class="hotspot"
+    style="
+        top:55%;
+        left:35%;
+        width:10%;
+        height:10%;
+    "
+    data-name="candy">
+</div>
+
+<div
+    class="hotspot"
+    style="
+        top:70%;
+        left:60%;
+        width:12%;
+        height:12%;
+    "
+    data-name="present">
+</div>
+
+<div
+    class="hotspot"
+    style="
+        top:35%;
+        left:75%;
+        width:12%;
+        height:12%;
+    "
+    data-name="rudolph">
+</div>
+
+</div>
+
+<div
+    id="complete"
+    class="hidden">
+
+    <div class="complete">
+
+        <h2>
+
+            🎉 RUDOLPH FOUND! 🎉
+
+        </h2>
+
+        <p>
+
+            Christmas is back on track.
+
+        </p>
+
+        <p>
+
+            Every hidden item has been found.
+
+        </p>
+
+    </div>
+
+    <div class="footer">
+
+        ❤️ 25 Days ❤️<br>
+        of Christmas
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<audio id="music">
+
+<source
+    src="audio/dec20-rudolph.mp3"
+    type="audio/mpeg">
+
+</audio>
+
+<script>
+
+let foundCount = 0;
+
+function startMusic() {
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    if (!music.paused)
+        return;
+
+    music.volume = 0.2;
+
+    music.play()
+        .catch(() => {});
+
+}
+
+document.addEventListener(
+    "pointerdown",
+    startMusic,
+    { once:true }
+);
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        if (!music)
+            return;
+
+        if (document.hidden) {
+
+            music.pause();
+
+        } else {
+
+            music.play()
+                .catch(() => {});
+
+        }
+
+    }
+);
+
+const darkness =
+    document.getElementById(
+        "darkness"
+    );
+
+const sceneContainer =
+    document.getElementById(
+        "scene-container"
+    );
+
+function moveTorch(
+    x,
+    y
+) {
+
+    const mask =
+
+    `radial-gradient(
+        circle 100px
+        at ${x}px ${y}px,
+
+        transparent,
+        black
+    )`;
+
+    darkness.style.maskImage =
+        mask;
+
+    darkness.style.webkitMaskImage =
+        mask;
+
+}
+
+sceneContainer.addEventListener(
+    "mousemove",
+    e => {
+
+        moveTorch(
+            e.offsetX,
+            e.offsetY
+        );
+
+    }
+);
+
+sceneContainer.addEventListener(
+    "touchmove",
+    e => {
+
+        const rect =
+            sceneContainer
+                .getBoundingClientRect();
+
+        moveTorch(
+
+            e.touches[0].clientX
+            - rect.left,
+
+            e.touches[0].clientY
+            - rect.top
+
+        );
+
+    }
+);
+
+document
+.querySelectorAll(".hotspot")
+.forEach(hotspot => {
+
+    hotspot.addEventListener(
+        "click",
+        () => {
+
+            if (
+                hotspot.classList.contains(
+                    "found"
+                )
+            ) return;
+
+            hotspot.classList.add(
+                "found"
+            );
+
+            const name =
+                hotspot.dataset.name;
+
+            document
+                .getElementById(
+                    name + "-item"
+                )
+                .innerHTML =
+                "✅ " +
+                name.charAt(0)
+                    .toUpperCase()
+                +
+                name.slice(1);
+
+            foundCount++;
+
+            if (
+                foundCount === 5
+            ) {
+
+                finishGame();
+
+            }
+
+        }
+    );
+
+});
+
+function finishGame() {
+
+    darkness.style.opacity =
+        "0";
+
+    setTimeout(() => {
+
+        document
+            .getElementById(
+                "complete"
+            )
+            .classList.remove(
+                "hidden"
+            );
+
+        document
+            .getElementById(
+                "complete"
+            )
+            .scrollIntoView({
+
+                behavior:
+                    "smooth"
+
+            });
+
+    }, 1200);
+
+}
+
+</script>
 
 </body>
+
 </html>
