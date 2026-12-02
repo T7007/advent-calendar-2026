@@ -149,6 +149,8 @@ h1 {
     max-width: 100%;
 
     border-radius: 15px;
+
+    display: block;  
 }
 
 .hotspot {
@@ -160,6 +162,8 @@ h1 {
     z-index: 20;
 
     cursor: pointer;
+
+    pointer-events: auto;
 
     border: 3px solid hotpink;
 
@@ -292,7 +296,7 @@ Find Rudolph and the four hidden Christmas items.
 </div>
 
 <div id="candy-item">
-⬜ Candycane
+⬜ Candy Cane
 </div>
 
 <div id="present-item">
@@ -325,7 +329,7 @@ Find Rudolph and the four hidden Christmas items.
         width:11%;
         height:8%;
     "
-    data-name="star">
+    data-name="Star">
 </div>
 
 <div
@@ -336,7 +340,7 @@ Find Rudolph and the four hidden Christmas items.
         width:10%;
         height:11%;
     "
-    data-name="bell">
+    data-name="Bell">
 </div>
 
 <div
@@ -347,7 +351,7 @@ Find Rudolph and the four hidden Christmas items.
         width:11%;
         height:19%;
     "
-    data-name="candy">
+    data-name="Candy Cane">
 </div>
 
 <div
@@ -358,7 +362,7 @@ Find Rudolph and the four hidden Christmas items.
         width:22%;
         height:17%;
     "
-    data-name="present">
+    data-name="Present">
 </div>
 
 <div
@@ -369,7 +373,7 @@ Find Rudolph and the four hidden Christmas items.
         width:35%;
         height:28%;
     "
-    data-name="rudolph">
+    data-name="Rudolph">
 </div>
 
 </div>
@@ -511,9 +515,18 @@ sceneContainer.addEventListener(
     "mousemove",
     e => {
 
+        const rect =
+            sceneContainer
+                .getBoundingClientRect();
+
         moveTorch(
-            e.offsetX,
-            e.offsetY
+
+            e.clientX -
+            rect.left,
+
+            e.clientY -
+            rect.top
+
         );
 
     }
