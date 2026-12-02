@@ -427,6 +427,20 @@ Find Rudolph and the four hidden Christmas items.
 
 <script>
 
+const displayNames = {
+
+    star: "Star",
+
+    bell: "Bell",
+
+    candy: "Candy Cane",
+
+    present: "Present",
+
+    rudolph: "Rudolph"
+
+};
+      
 let foundCount = 0;
 
 function startMusic() {
@@ -580,10 +594,7 @@ document
                 )
                 .innerHTML =
                 "✅ " +
-                name.charAt(0)
-                    .toUpperCase()
-                +
-                name.slice(1);
+                displayNames[name]
 
             foundCount++;
 
