@@ -263,8 +263,7 @@ h1 {
       
 <div id="score">
 
-Catch good stuff, avoid coal: 
-0 / 25
+Catch good stuff, avoid coal: 0 / 40
 
 </div>
 
@@ -353,7 +352,7 @@ let score = 0;
 
 let gameRunning = true;
 
-const target = 25;
+const target = 40;
 
 const goodItems = [
 
@@ -478,7 +477,13 @@ function updateScore() {
           sackImg.style.width =
               "130px";
     }
+      
+    if (score >= 20) {
 
+          sackImg.style.width =
+              "150px";
+    }
+      
     if (score >= target) {
 
         finishGame();
