@@ -1,15 +1,813 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 22 - Christmas Movie Moments</title>
+
+<style>
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    text-align: center;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0d1b4d,
+            #1f3b7a,
+            #4fc3f7
+        );
+
+    overflow-x: hidden;
+}
+
+.background-tree {
+
+    position: fixed;
+
+    bottom: 0;
+
+    right: 5%;
+
+    width: 350px;
+
+    height: 450px;
+
+    background:
+        url("images/dec01-tree.png")
+        no-repeat center;
+
+    background-size: contain;
+
+    opacity: 0.08;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.container {
+
+    position: relative;
+
+    z-index: 10;
+
+    max-width: 800px;
+
+    margin: auto;
+
+    padding: 20px;
+}
+
+.card {
+
+    background:
+        rgba(255,255,255,.12);
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    backdrop-filter: blur(4px);
+}
+
+h1 {
+
+    color: #e3f2fd;
+}
+
+.progress {
+
+    margin-bottom: 20px;
+
+    font-weight: bold;
+
+    color: #e3f2fd;
+}
+
+.snowflakes {
+
+    font-size: 1.5rem;
+
+    margin-bottom: 20px;
+}
+
+.question {
+
+    background:
+        rgba(255,255,255,.15);
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    margin-bottom: 20px;
+
+    line-height: 1.5;
+
+    font-size: 1.1rem;
+}
+
+.answers {
+
+    display: grid;
+
+    gap: 12px;
+}
+
+.answer-btn {
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: white;
+
+    color: #1f3b7a;
+
+    transition:
+        transform .2s ease,
+        background .3s ease;
+}
+
+.answer-btn:hover {
+
+    transform: scale(1.02);
+}
+
+.answer-btn.correct {
+
+    background: #4caf50;
+
+    color: white;
+}
+
+.answer-btn.wrong {
+
+    background: #d32f2f;
+
+    color: white;
+}
+
+.hidden {
+
+    display: none !important;
+}
+
+.complete {
+
+    animation:
+        glow 1s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+
+        text-shadow:
+            0 0 10px white;
+    }
+
+    to {
+
+        text-shadow:
+            0 0 20px white,
+            0 0 40px #4fc3f7;
+    }
+
+}
+
+.footer {
+
+    margin-top: 25px;
+
+    color: #e3f2fd;
+
+    font-weight: bold;
+}
+
+.snow {
+
+    position: fixed;
+
+    top: -20px;
+
+    color: white;
+
+    pointer-events: none;
+
+    animation:
+        snowfall linear;
+}
+
+@keyframes snowfall {
+
+    from {
+
+        transform:
+            translateY(-20px);
+    }
+
+    to {
+
+        transform:
+            translateY(110vh);
+    }
+
+}
+
+.snow-burst {
+
+    position: fixed;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    font-size: 12rem;
+
+    filter:
+        drop-shadow(
+            0 0 20px white
+        );
+    
+    z-index: 999;
+
+    pointer-events: none;
+
+    opacity: 0;
+}
+
+.snow-burst.show {
+
+    animation:
+        snowPop .8s ease;
+}
+
+@keyframes snowPop {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(.2);
+    }
+
+    25% {
+
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.2);
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(2);
+    }
+
+}
+    
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Day 22 🎄</h1>
+<div class="background-tree"></div>
 
-    <p>
-        This surprise isn't ready yet...
-    </p>
+<div class="container">
+
+<div class="card">
+
+<h1>
+🎬 Day 22 🎬
+</h1>
+
+<h2>
+Christmas Movie Moments
+</h2>
+
+<p>
+
+Can you identify every Christmas movie?
+
+</p>
+
+<div
+    id="progress"
+    class="progress">
+
+Question 1 of 10
+
+</div>
+
+<div
+    id="snowflakes"
+    class="snowflakes">
+
+❄️❄️❄️❄️❄️❄️❄️❄️❄️❄️
+
+</div>
+
+<div id="game">
+
+    <div
+        id="question"
+        class="question">
+    </div>
+
+    <div
+        id="answers"
+        class="answers">
+    </div>
+
+</div>
+
+<div
+    id="complete"
+    class="hidden">
+
+    <div class="complete">
+
+        <h2>
+            🏆 CHRISTMAS MOVIE EXPERT 🏆
+        </h2>
+
+        <p>
+
+            You recognised every movie.
+
+        </p>
+
+        <p>
+
+            🍿 Time for a Christmas
+            movie marathon! 🍿
+
+        </p>
+
+    </div>
+
+    <div class="footer">
+
+        ❤️ 25 Days ❤️<br>
+        of Christmas
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<audio id="music">
+
+    <source
+        src="audio/dec22-winter.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+<div
+    id="snow-burst"
+    class="snow-burst hidden">
+
+    ❄️
+
+</div>
+    
+<script>
+
+const questions = [
+
+{
+moment:
+"A young boy wakes up to discover his family accidentally left for a Christmas holiday without him.",
+options:
+["Elf","Home Alone","The Holiday","The Grinch"],
+answer:
+"Home Alone"
+},
+
+{
+moment:
+"A human raised by elves travels to New York to find his real father.",
+options:
+["Elf","Love Actually","The Polar Express","Scrooged"],
+answer:
+"Elf"
+},
+
+{
+moment:
+"A magical train arrives on Christmas Eve and takes children to the North Pole.",
+options:
+["The Polar Express","Elf","The Santa Clause","The Holiday"],
+answer:
+"The Polar Express"
+},
+
+{
+moment:
+"Two strangers swap homes during the holidays and unexpectedly find romance.",
+options:
+["Love Actually","The Holiday","Scrooged","Elf"],
+answer:
+"The Holiday"
+},
+
+{
+moment:
+"A Prime Minister falls in love during Christmas.",
+options:
+["The Holiday","Home Alone","Love Actually","Miracle on 34th Street"],
+answer:
+"Love Actually"
+},
+
+{
+moment:
+"A grumpy green creature tries to stop Christmas from happening.",
+options:
+["Elf","The Grinch","Scrooged","Home Alone"],
+answer:
+"The Grinch"
+},
+
+{
+moment:
+"Santa must prove his identity in court.",
+options:
+["The Santa Clause","Miracle on 34th Street","Scrooged","Elf"],
+answer:
+"Miracle on 34th Street"
+},
+
+{
+moment:
+"A workaholic executive experiences Christmases past, present and future.",
+options:
+["Scrooged","Love Actually","The Holiday","Home Alone"],
+answer:
+"Scrooged"
+},
+
+{
+moment:
+"A divorced father unexpectedly becomes Santa.",
+options:
+["The Santa Clause","Elf","The Grinch","Polar Express"],
+answer:
+"The Santa Clause"
+},
+
+{
+moment:
+"A Christmas office party becomes a hostage situation.",
+options:
+["Love Actually","Elf","Die Hard","Home Alone"],
+answer:
+"Die Hard"
+}
+
+];
+
+let currentQuestion = 0;
+
+let correctAnswers = 0;
+
+let musicStarted = false;
+
+function startMusic() {
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    if (!music.paused)
+        return;
+
+    music.volume = 0.2;
+
+    music.play()
+        .catch(() => {});
+
+}
+
+document.addEventListener(
+    "pointerdown",
+    startMusic,
+    { once:true }
+);
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        if (!music)
+            return;
+
+        if (document.hidden) {
+
+            music.pause();
+
+        } else {
+
+            music.play()
+                .catch(() => {});
+        }
+
+    }
+);
+
+function updateSnowflakes() {
+
+    const total = 10;
+
+    let output = "";
+
+    for (
+        let i = 0;
+        i < total;
+        i++
+    ) {
+
+        output +=
+            i < correctAnswers
+            ? "✅ "
+            : "❄️ ";
+
+    }
+
+    document.getElementById(
+        "snowflakes"
+    ).textContent =
+        output;
+
+}
+
+function loadQuestion() {
+
+    const q =
+        questions[
+            currentQuestion
+        ];
+
+    document.getElementById(
+        "progress"
+    ).textContent =
+
+    `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    document.getElementById(
+        "question"
+    ).textContent =
+        q.moment;
+
+    const answers =
+        document.getElementById(
+            "answers"
+        );
+
+    answers.innerHTML = "";
+
+    q.options.forEach(
+        option => {
+
+            const btn =
+                document.createElement(
+                    "button"
+                );
+
+            btn.className =
+                "answer-btn";
+
+            btn.textContent =
+                option;
+
+            btn.onclick =
+                () =>
+                    checkAnswer(
+                        btn,
+                        option
+                    );
+
+            answers.appendChild(
+                btn
+            );
+
+        }
+    );
+
+}
+
+function showSnowBurst() {
+
+    const burst =
+        document.getElementById(
+            "snow-burst"
+        );
+
+    burst.classList.remove(
+        "show"
+    );
+
+    void burst.offsetWidth;
+
+    burst.classList.add(
+        "show"
+    );
+
+}
+    
+function checkAnswer(
+    button,
+    answer
+) {
+
+    const correct =
+        questions[
+            currentQuestion
+        ].answer;
+
+    if (
+        answer === correct
+    ) {
+
+        button.classList.add(
+            "correct"
+        );
+
+        showSnowBurst();
+        
+        correctAnswers++;
+
+        updateSnowflakes();
+
+        setTimeout(
+            () => {
+
+                currentQuestion++;
+
+                if (
+                    currentQuestion >=
+                    questions.length
+                ) {
+
+                    finishGame();
+
+                } else {
+
+                    loadQuestion();
+
+                }
+
+            },
+            1000
+        );
+
+    } else {
+
+        button.classList.add(
+            "wrong"
+        );
+
+        setTimeout(
+            () => {
+
+                button.classList.remove(
+                    "wrong"
+                );
+
+            },
+            600
+        );
+
+    }
+
+}
+
+function finishGame() {
+
+    document
+        .getElementById(
+            "game"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+    document
+        .getElementById(
+            "progress"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+    document
+        .getElementById(
+            "snowflakes"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+    document
+        .getElementById(
+            "complete"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+}
+
+loadQuestion();
+
+setInterval(() => {
+
+    const snow =
+        document.createElement(
+            "div"
+        );
+
+    snow.className =
+        "snow";
+
+    snow.textContent =
+        "❄";
+
+    snow.style.left =
+        Math.random() *
+        100 + "vw";
+
+    snow.style.fontSize =
+        (10 +
+         Math.random()*15)
+        + "px";
+
+    const duration =
+        6 +
+        Math.random()*5;
+
+    snow.style.animationDuration =
+        duration + "s";
+
+    document.body
+        .appendChild(
+            snow
+        );
+
+    setTimeout(
+        () => snow.remove(),
+        duration * 1000
+    );
+
+}, 400);
+
+</script>
 
 </body>
+
 </html>
