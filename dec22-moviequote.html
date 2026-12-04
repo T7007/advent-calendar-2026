@@ -374,8 +374,8 @@ Question 1 of 10
 
         <p>
 
-            🍿 Time for a Christmas
-            movie marathon! 🍿
+             Time for a Christmas<br>
+            🍿 movie marathon! 🍿
 
         </p>
 
@@ -404,7 +404,7 @@ Question 1 of 10
 
 <div
     id="snow-burst"
-    class="snow-burst hidden">
+    class="snow-burst">
 
     ❄️
 
@@ -649,6 +649,10 @@ function showSnowBurst() {
         );
 
     burst.classList.remove(
+        "hidden"
+    );
+
+    burst.classList.remove(
         "show"
     );
 
@@ -657,6 +661,14 @@ function showSnowBurst() {
     burst.classList.add(
         "show"
     );
+
+    setTimeout(() => {
+
+        burst.classList.add(
+            "hidden"
+        );
+
+    }, 800);
 
 }
     
