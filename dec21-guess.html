@@ -1,15 +1,1136 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 21 - Places We've Been</title>
+
+<style>
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            180deg,
+            #4e342e,
+            #6d4c41,
+            #8d6e63
+        );
+
+    color: white;
+
+    padding: 20px;
+}
+
+#grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(14, min(24px, 6vw));
+
+    gap: 1px;
+
+    justify-content: center;
+}
+
+.cell {
+
+    width: 24px;
+    height: 24px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background: white;
+
+    border: 1px solid #ddd;
+
+    font-weight: bold;
+
+    font-size: 0.9rem;
+
+    user-select: none;
+
+    touch-action: none;
+}
+
+.cell.selected {
+
+    background: #ffe082;
+}
+
+.cell.found {
+
+    background: gold;
+
+    color: white;
+}
+
+.word-list {
+
+    max-width: 340px;
+
+    margin: 20px auto;
+
+    padding: 15px;
+
+    background: #fff3e0;
+
+    color: #3e2723;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.15);
+}
+
+.word-list ul {
+
+    padding: 0;
+
+    margin: 0;
+}
+
+.word-list li {
+
+    list-style: none;
+
+    padding: 4px;
+}
+
+.completed-word {
+
+    color: green;
+
+    font-weight: bold;
+
+    transition: all .3s ease;
+}
+
+.hidden {
+
+    display: none;
+}
+
+.completed-board {
+
+    animation:
+        candyFlash .5s infinite alternate;
+}
+
+@keyframes candyFlash {
+
+    from {
+
+        box-shadow:
+            0 0 10px red;
+    }
+
+    to {
+
+        box-shadow:
+            0 0 20px red,
+            0 0 40px white,
+            0 0 60px red;
+    }
+
+}
+
+.reveal-button {
+
+    background:
+        linear-gradient(
+            135deg,
+            #d32f2f,
+            #ff5252
+        );
+
+    color: white;
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px 24px;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.voucher {
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf5,
+            #fff4cc
+        );
+
+    border:
+        3px dashed #d4af37;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-top: 20px;
+}
+
+.voucher-header {
+
+    background: #c62828;
+
+    color: white;
+
+    font-weight: bold;
+
+    padding: 12px;
+
+    margin:
+        -25px
+        -25px
+        20px
+        -25px;
+}
+
+.gold-seal {
+
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+    background: gold;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    font-size: .7rem;
+
+    font-weight: bold;
+}
+
+.word-list li {
+
+    list-style: none;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 4px 0;
+}
+
+.status {
+
+    width: 24px;
+
+    text-align: center;
+
+    flex-shrink: 0;
+}
+
+.word {
+
+    text-align: left;
+}      
+      
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Day 21 🎄</h1>
+<h1>☕ Day 21 ☕</h1>
+
+<h2>
+    Our Favourie Places
+</h2>
+
+<p>
+    Find all 10 places in the wordsearch.
+</p>
+
+<div class="word-list">
+
+    <ul>
+
+        <li id="word-NEWYORK">
+            <span class="status">⬜</span>
+            <span class="word">NEWYORK</span>
+        </li>
+        
+        <li id="word-SYDNEY">
+            <span class="status">⬜</span>
+            <span class="word">SYDNEY</span>
+        </li>
+        
+        <li id="word-THAILAND">
+            <span class="status">⬜</span>
+            <span class="word">THAILAND</span>
+        </li>
+        
+        <li id="word-BORNEO">
+            <span class="status">⬜</span>
+            <span class="word">BORNEO</span>
+        </li>
+        
+        <li id="word-SANFRANCISCO">
+            <span class="status">⬜</span>
+            <span class="word">SANFRANCISCO</span>
+        </li>
+        
+        <li id="word-NASHVILLE">
+            <span class="status">⬜</span>
+            <span class="word">NASHVILLE</span>
+        </li>
+        
+        <li id="word-PARIS">
+            <span class="status">⬜</span>
+            <span class="word">PARIS</span>
+        </li>
+        
+        <li id="word-VENICE">
+            <span class="status">⬜</span>
+            <span class="word">VENICE</span>
+        </li>
+        
+        <li id="word-TUSCANY">
+            <span class="status">⬜</span>
+            <span class="word">TUSCANY</span>
+        </li>
+        
+        <li id="word-NEWZEALAND">
+            <span class="status">⬜</span>
+            <span class="word">NEWZEALAND</span>
+        </li>
+
+    </ul>
+
+</div>
+
+<div id="grid"></div>
+
+<div id="complete-screen"
+     class="hidden">
+
+    <h2>
+        ❤️ Memory Master ❤️
+    </h2>
 
     <p>
-        This surprise isn't ready yet...
+        You found every place
     </p>
 
+    <p>
+        ✈️ So many good memories! ✈️
+    </p>
+
+    <button
+        class="reveal-button"
+        onclick="showVoucher()">
+
+        💆 Reveal Voucher 💆
+
+    </button>
+
+</div>
+
+<div id="voucher"
+     class="hidden">
+
+    <div class="voucher">
+
+        <div class="gold-seal">
+
+            VALID<br>
+            FOR<br>
+            MASSAGE
+
+        </div>
+
+        <div class="voucher-header">
+
+            EXCLUSIVE CHRISTMAS VOUCHER
+
+        </div>
+
+        <h2>
+            MASSAGE VOUCHER
+        </h2>
+
+        <p>
+            This voucher entitles the holder to:
+        </p>
+
+        <p>
+            💆 A Massage<br>
+        </p>
+
+        <p>
+            No expiry date.
+        </p>
+
+        <p>
+            Issued by ❤️ Tim ❤️
+        </p>
+
+    </div>
+
+    <br>
+
+    <h2>
+        ❤️ 25 Days ❤️<br>
+        of Christmas
+    </h2>
+
+</div>
+
+<audio id="music">
+    <source
+        src="audio/dec21-merry.mp3"
+        type="audio/mpeg">
+</audio>
+
+<script>
+
+const SIZE = 14;
+
+const words = [
+
+const words = [
+
+    "NEWYORK",
+    "SYDNEY",
+    "THAILAND",
+    "BORNEO",
+    "SANFRANCISCO",
+    "NASHVILLE",
+    "PARIS",
+    "VENICE",
+    "TUSCANY",
+    "NEWZEALAND"
+
+];
+
+];
+
+const directions = [
+
+    [0,1],     // horizontal
+    [1,0],     // vertical
+    [1,1]      // diagonal
+
+];
+
+const grid = [];
+
+for (let r = 0; r < SIZE; r++) {
+
+    grid[r] = [];
+
+    for (let c = 0; c < SIZE; c++) {
+
+        grid[r][c] = "";
+    }
+}
+
+const placedWords = [];
+
+let selecting = false;
+
+let selectedCells = [];
+
+const foundWords =
+    new Set();
+
+let musicStarted = false;
+      
+function canPlace(
+    word,
+    row,
+    col,
+    dr,
+    dc
+) {
+
+    for (let i = 0; i < word.length; i++) {
+
+        const r = row + dr * i;
+        const c = col + dc * i;
+
+        if (
+            r < 0 ||
+            r >= SIZE ||
+            c < 0 ||
+            c >= SIZE
+        ) {
+            return false;
+        }
+
+        const existing =
+            grid[r][c];
+
+        if (
+            existing !== "" &&
+            existing !== word[i]
+        ) {
+            return false;
+        }
+
+    }
+
+    return true;
+}
+
+function scorePlacement(
+    word,
+    row,
+    col,
+    dr,
+    dc
+) {
+
+    let score = 0;
+
+    for (
+        let i = 0;
+        i < word.length;
+        i++
+    ) {
+
+        const r =
+            row + dr * i;
+
+        const c =
+            col + dc * i;
+
+        if (
+            grid[r][c] ===
+            word[i]
+        ) {
+
+            score++;
+        }
+
+    }
+
+    return score;
+
+}
+      
+function placeWord(word) {
+
+    let bestPlacement =
+        null;
+
+    let bestScore = -1;
+
+    for (
+        let attempt = 0;
+        attempt < 500;
+        attempt++
+    ) {
+
+        const dir =
+            directions[
+                Math.floor(
+                    Math.random() *
+                    directions.length
+                )
+            ];
+
+        const dr = dir[0];
+        const dc = dir[1];
+
+        const row =
+            Math.floor(
+                Math.random() * SIZE
+            );
+
+        const col =
+            Math.floor(
+                Math.random() * SIZE
+            );
+
+        if (
+            !canPlace(
+                word,
+                row,
+                col,
+                dr,
+                dc
+            )
+        ) {
+            continue;
+        }
+
+        const score =
+            scorePlacement(
+                word,
+                row,
+                col,
+                dr,
+                dc
+            );
+
+        if (
+            score > bestScore
+        ) {
+
+            bestScore = score;
+
+            bestPlacement = {
+
+                row,
+                col,
+                dr,
+                dc
+
+            };
+
+        }
+
+    }
+
+    if (!bestPlacement) {
+
+        console.error(
+            "Failed to place",
+            word
+        );
+
+        return;
+    }
+
+    const {
+        row,
+        col,
+        dr,
+        dc
+    } = bestPlacement;
+
+    for (
+        let i = 0;
+        i < word.length;
+        i++
+    ) {
+
+        const r =
+            row + dr * i;
+
+        const c =
+            col + dc * i;
+
+        grid[r][c] =
+            word[i];
+    }
+
+    placedWords.push({
+
+        word,
+
+        start: [
+            row,
+            col
+        ],
+
+        end: [
+
+            row +
+            dr *
+            (word.length - 1),
+
+            col +
+            dc *
+            (word.length - 1)
+
+        ]
+
+    });
+
+}
+
+function clearSelection() {
+
+    document
+        .querySelectorAll(
+            ".selected"
+        )
+        .forEach(cell => {
+
+            cell.classList.remove(
+                "selected"
+            );
+
+        });
+
+    selectedCells = [];
+    direction = null;
+}
+
+function startSelection(cell) {
+
+    if (!musicStarted) {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        music.volume = 0.2;
+
+        music.play()
+            .catch(error => {
+                console.log(
+                    "Music failed:",
+                    error
+                );
+            });
+
+        musicStarted = true;
+    }
+
+    clearSelection();
+
+    selecting = true;
+
+    selectedCells.push(cell);
+
+    cell.classList.add(
+        "selected"
+    );
+}
+
+let direction = null;
+
+function extendSelection(cell) {
+
+    if (!selecting)
+        return;
+
+    if (
+        selectedCells.includes(
+            cell
+        )
+    ) {
+        return;
+    }
+
+    const row =
+        parseInt(
+            cell.dataset.row
+        );
+
+    const col =
+        parseInt(
+            cell.dataset.col
+        );
+
+    if (
+        selectedCells.length === 1
+    ) {
+
+        const start =
+            selectedCells[0];
+
+        const startRow =
+            parseInt(
+                start.dataset.row
+            );
+
+        const startCol =
+            parseInt(
+                start.dataset.col
+            );
+
+        direction = {
+
+            dr:
+                Math.sign(
+                    row - startRow
+                ),
+
+            dc:
+                Math.sign(
+                    col - startCol
+                )
+
+        };
+
+    }
+
+    if (
+        selectedCells.length >= 2
+    ) {
+
+        const last =
+            selectedCells[
+                selectedCells.length - 1
+            ];
+
+        const lastRow =
+            parseInt(
+                last.dataset.row
+            );
+
+        const lastCol =
+            parseInt(
+                last.dataset.col
+            );
+
+        const expectedRow =
+            lastRow +
+            direction.dr;
+
+        const expectedCol =
+            lastCol +
+            direction.dc;
+
+        if (
+            row !== expectedRow ||
+            col !== expectedCol
+        ) {
+
+            return;
+        }
+
+    }
+
+    selectedCells.push(
+        cell
+    );
+
+    cell.classList.add(
+        "selected"
+    );
+
+}
+
+words
+    .sort(
+        (a,b) =>
+            b.length -
+            a.length
+    )
+    .forEach(
+        placeWord
+    );
+
+const alphabet =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+for (
+    let r = 0;
+    r < SIZE;
+    r++
+) {
+
+    for (
+        let c = 0;
+        c < SIZE;
+        c++
+    ) {
+
+        if (
+            grid[r][c] === ""
+        ) {
+
+            grid[r][c] =
+                alphabet[
+                    Math.floor(
+                        Math.random() *
+                        alphabet.length
+                    )
+                ];
+        }
+
+    }
+
+}
+
+const gridElement =
+    document.getElementById(
+        "grid"
+    );
+
+for (
+    let r = 0;
+    r < SIZE;
+    r++
+) {
+
+    for (
+        let c = 0;
+        c < SIZE;
+        c++
+    ) {
+
+        const cell =
+            document.createElement(
+                "div"
+            );
+
+        cell.className =
+            "cell";
+
+        cell.textContent =
+            grid[r][c];
+
+        cell.dataset.row = r;
+        cell.dataset.col = c;
+
+      cell.addEventListener(
+          "mousedown",
+          () => startSelection(cell)
+      );
+      
+      cell.addEventListener(
+          "mouseenter",
+          () => extendSelection(cell)
+      );
+      
+      cell.addEventListener(
+          "touchstart",
+          e => {
+      
+              e.preventDefault();
+      
+              startSelection(cell);
+      
+          }
+      );
+      
+      cell.addEventListener(
+          "touchmove",
+          e => {
+      
+              e.preventDefault();
+      
+              const touch =
+                  document.elementFromPoint(
+                      e.touches[0].clientX,
+                      e.touches[0].clientY
+                  );
+      
+              if (
+                  touch &&
+                  touch.classList.contains(
+                      "cell"
+                  )
+              ) {
+      
+                  extendSelection(
+                      touch
+                  );
+      
+              }
+      
+          }
+      );
+          
+        gridElement.appendChild(
+            cell
+        );
+    }
+}
+
+document.addEventListener(
+    "mouseup",
+    finishSelection
+);
+
+document.addEventListener(
+    "touchend",
+    finishSelection
+);
+
+function finishSelection() {
+
+    if (!selecting)
+        return;
+
+    selecting = false;
+
+    const word =
+        selectedCells
+            .map(
+                cell => cell.textContent
+            )
+            .join("");
+
+    const match =
+        placedWords.find(
+            entry =>
+                entry.word === word
+        );
+
+    if (
+        match &&
+        !foundWords.has(word)
+    ) {
+
+        foundWords.add(word);
+
+        selectedCells.forEach(
+            cell =>
+                cell.classList.add(
+                    "found"
+                )
+        );
+
+        const item =
+            document.getElementById(
+                "word-" + word
+            );
+
+        item.querySelector(
+            ".status"
+        ).textContent = "✅";
+
+        item.classList.add(
+            "completed-word"
+        );
+
+        if (
+            foundWords.size ===
+            words.length
+        ) {
+
+            finishGame();
+
+        }
+
+    } else {
+
+        selectedCells.forEach(
+            cell =>
+                cell.classList.remove(
+                    "selected"
+                )
+        );
+
+    }
+
+    clearSelection();
+
+}
+
+function finishGame() {
+
+    document
+        .getElementById(
+            "grid"
+        )
+        .classList.add(
+            "completed-board"
+        );
+
+    setTimeout(() => {
+
+        document
+            .getElementById(
+                "complete-screen"
+            )
+            .classList.remove(
+                "hidden"
+            );
+
+        document
+            .getElementById(
+                "complete-screen"
+            )
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }, 1500);
+
+}
+
+function showVoucher() {
+
+    document
+        .getElementById(
+            "voucher"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+    document
+        .getElementById(
+            "voucher"
+        )
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+      
+console.log(
+    "Placed Words"
+);
+
+console.table(
+    placedWords
+);
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        if (!music)
+            return;
+
+        if (document.hidden) {
+
+            music.pause();
+
+        } else {
+
+            music.play()
+                .catch(() => {});
+
+        }
+
+    }
+);
+      
+</script>
+
 </body>
+
 </html>
