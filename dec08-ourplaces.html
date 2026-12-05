@@ -98,7 +98,7 @@
 
             transition:
                 transform .3s ease,
-                box-shadow .3s ease;
+                box-shadow .3s ease,
                 opacity .5s ease;
             
         }
@@ -446,18 +446,14 @@
             
             photo.style.opacity = 0;
             
-            document
-                .getElementById(
-                    "place-photo"
-                )
-                .src =
-                photos[currentPlace];
-
-            setTimeout(() => {
+            photo.onload = () => {
             
                 photo.style.opacity = 1;
             
-            }, 100);
+            };
+            
+            photo.src =
+                photos[currentPlace];
             
             document
                 .getElementById(
