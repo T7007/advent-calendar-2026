@@ -440,31 +440,31 @@
                 .textContent =
                 places[currentPlace];
 
-            const photo =
-                document.getElementById(
-                    "place-photo"
-                );
-            
-            photo.style.opacity = 0;
-            
-            const nextImage =
-                new Image();
-            
-            nextImage.onload = () => {
-            
-                photo.src =
-                    nextImage.src;
-            
-                requestAnimationFrame(() => {
-            
-                    photo.style.opacity = 1;
-            
-                });
-            
-            };
-            
-            nextImage.src =
-                photos[currentPlace];
+                const photo =
+                    document.getElementById(
+                        "place-photo"
+                    );
+                
+                photo.style.opacity = 0;
+                
+                const nextImage =
+                    new Image();
+                
+                nextImage.onload = () => {
+                
+                    setTimeout(() => {
+                
+                        photo.src =
+                            nextImage.src;
+                
+                        photo.style.opacity = 1;
+                
+                    }, 300);
+                
+                };
+                
+                nextImage.src =
+                    photos[currentPlace];
             
             document
                 .getElementById(
