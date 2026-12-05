@@ -95,6 +95,20 @@
                 0 4px 12px rgba(0,0,0,.25);
         
             object-fit: cover;
+
+            transition:
+                transform .3s ease,
+                box-shadow .3s ease;
+                opacity .5s ease;
+            
+        }
+
+        .place-photo:hover {
+        
+            transform: scale(1.02);
+        
+            box-shadow:
+                0 8px 20px rgba(0,0,0,.3);
         }
         
         .progress-container {
@@ -181,6 +195,26 @@
 
         }
 
+        .fade-photo {
+        
+            opacity: 0;
+        
+            transform:
+                translateY(20px);
+        
+            transition:
+                opacity 1.5s ease,
+                transform 1.5s ease;
+        }
+        
+        .fade-photo.show {
+        
+            opacity: 1;
+        
+            transform:
+                translateY(0);
+        }
+        
     </style>
 
 </head>
@@ -280,7 +314,8 @@
                 <img
                     src="images/dec08-vamp-fam.jpg"
                     alt="Vampire Family"
-                    class="photo">
+                    class="place-photo fade-photo"
+                    id="family-photo">
 
                 <br>
                 
@@ -396,7 +431,7 @@
         }
 
         function showPlace() {
-
+            
             document
                 .getElementById(
                     "place-name"
@@ -404,12 +439,25 @@
                 .textContent =
                 places[currentPlace];
 
+            const photo =
+                document.getElementById(
+                    "place-photo"
+                );
+            
+            photo.style.opacity = 0;
+            
             document
                 .getElementById(
                     "place-photo"
                 )
                 .src =
                 photos[currentPlace];
+
+            setTimeout(() => {
+            
+                photo.style.opacity = 1;
+            
+            }, 100);
             
             document
                 .getElementById(
@@ -477,6 +525,18 @@
                 "hidden"
             );
 
+            setTimeout(() => {
+            
+                document
+                    .getElementById(
+                        "family-photo"
+                    )
+                    .classList.add(
+                        "show"
+                    );
+            
+            }, 1200);
+            
             setTimeout(() => {
 
                 smoothScrollTo(
