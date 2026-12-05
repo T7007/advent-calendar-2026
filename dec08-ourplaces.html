@@ -446,14 +446,14 @@
             
             photo.style.opacity = 0;
             
-            photo.onload = () => {
+            setTimeout(() => {
+            
+                photo.src =
+                    photos[currentPlace];
             
                 photo.style.opacity = 1;
             
-            };
-            
-            photo.src =
-                photos[currentPlace];
+            }, 300);
             
             document
                 .getElementById(
