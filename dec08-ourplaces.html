@@ -75,6 +75,28 @@
             font-weight: bold;
         }
 
+        .place-photo {
+        
+            display: block;
+        
+            width: 100%;
+        
+            max-width: 450px;
+        
+            margin: 20px auto;
+        
+            padding: 6px;
+        
+            background: white;
+        
+            border-radius: 16px;
+        
+            box-shadow:
+                0 4px 12px rgba(0,0,0,.25);
+        
+            object-fit: cover;
+        }
+        
         .progress-container {
 
             width: 100%;
@@ -202,14 +224,19 @@
             <div id="journey"
                  class="hidden">
 
-                <div class="place-card">
-
-                    <div class="place-name"
-                         id="place-name">
-
-                    </div>
-
+            <div class="place-card">
+            
+                <div class="place-name"
+                     id="place-name">
                 </div>
+            
+                <img
+                    id="place-photo"
+                    class="place-photo"
+                    src=""
+                    alt="Place photo">
+            
+            </div>
 
                 <div class="progress-container">
 
@@ -300,6 +327,31 @@
 
         ];
 
+        const photos = [
+        
+            "images/ours-01.JPG",
+            "images/ours-02.JPG",
+            "images/ours-03.JPG",
+            "images/ours-04.JPG",
+            "images/ours-05.JPG",
+            "images/ours-06.JPG",
+            "images/ours-07.JPG",
+            "images/ours-08.JPG",
+            "images/ours-09.JPG",
+            "images/ours-10.JPG",
+            "images/ours-11.JPG",
+            "images/ours-12.JPG",
+            "images/ours-13.JPG",
+            "images/ours-14.JPG",
+            "images/ours-15.JPG",
+            "images/ours-16.JPG",
+            "images/ours-17.JPG",
+            "images/ours-18.JPG",
+            "images/ours-19.JPG",
+            "images/ours-20.JPG"
+        
+        ];
+        
         let currentPlace = 0;
         let musicStarted = false;
 
@@ -352,6 +404,13 @@
                 .textContent =
                 places[currentPlace];
 
+            document
+                .getElementById(
+                    "place-photo"
+                )
+                .src =
+                photos[currentPlace];
+            
             document
                 .getElementById(
                     "progress-text"
