@@ -99,7 +99,7 @@
             transition:
                 transform .3s ease,
                 box-shadow .3s ease,
-                opacity .5s ease;
+                opacity 1s ease;
             
         }
 
@@ -264,11 +264,12 @@
                      id="place-name">
                 </div>
             
-                <img
-                    id="place-photo"
-                    class="place-photo"
-                    src=""
-                    alt="Place photo">
+            <img
+                id="place-photo"
+                class="place-photo"
+                src=""
+                alt="Place photo"
+                style="opacity:0;">
             
             </div>
 
@@ -446,14 +447,24 @@
             
             photo.style.opacity = 0;
             
-            setTimeout(() => {
+            const nextImage =
+                new Image();
+            
+            nextImage.onload = () => {
             
                 photo.src =
-                    photos[currentPlace];
+                    nextImage.src;
             
-                photo.style.opacity = 1;
+                requestAnimationFrame(() => {
             
-            }, 300);
+                    photo.style.opacity = 1;
+            
+                });
+            
+            };
+            
+            nextImage.src =
+                photos[currentPlace];
             
             document
                 .getElementById(
