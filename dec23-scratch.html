@@ -1,15 +1,767 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 23 - Who Kidnapped Santa?</title>
+
+<style>
+
+body {
+
+    margin: 0;
+
+    padding: 20px;
+
+    font-family: Arial, sans-serif;
+
+    text-align: center;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            180deg,
+            #13293d,
+            #1f4e5f,
+            #274c77
+        );
+}
+
+.container {
+
+    max-width: 900px;
+
+    margin: auto;
+}
+
+.card {
+
+    background:
+        rgba(255,255,255,.12);
+
+    border-radius: 20px;
+
+    padding: 20px;
+
+    backdrop-filter: blur(4px);
+
+    position: relative;
+
+    z-index: 10;
+}
+
+h1 {
+
+    color: #ffe082;
+}
+
+.clues {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px,1fr)
+        );
+
+    gap: 16px;
+
+    margin-top: 20px;
+}
+
+.clue-card {
+
+    position: relative;
+
+    background: white;
+
+    color: #222;
+
+    border-radius: 15px;
+
+    min-height: 150px;
+
+    overflow: hidden;
+}
+
+.clue-content {
+
+    padding: 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    height: 150px;
+
+    font-weight: bold;
+}
+
+canvas {
+
+    position: absolute;
+
+    inset: 0;
+
+    touch-action: none;
+}
+
+.progress {
+
+    margin-top: 20px;
+
+    font-weight: bold;
+}
+
+.hidden {
+
+    display: none !important;
+}
+
+.suspects {
+
+    display: grid;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.suspect {
+
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px;
+
+    font-size: 1rem;
+
+    cursor: pointer;
+
+    background: white;
+}
+
+.correct {
+
+    background: #4caf50;
+
+    color: white;
+}
+
+.wrong {
+
+    background: #d32f2f;
+
+    color: white;
+}
+
+.voucher {
+
+    margin-top: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fffdf5,
+            #fff4cc
+        );
+
+    color: #4e342e;
+
+    border:
+        3px dashed gold;
+
+    border-radius: 20px;
+
+    padding: 25px;
+}
+
+.footer {
+
+    margin-top: 25px;
+
+    font-weight: bold;
+
+    color: #ffe082;
+}
+
+.snow {
+
+    position: fixed;
+
+    top: -20px;
+
+    color: white;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    animation:
+        snowfall linear;
+}
+
+@keyframes snowfall {
+
+    from {
+
+        transform:
+            translateY(-20px);
+    }
+
+    to {
+
+        transform:
+            translateY(110vh);
+    }
+
+}
+    
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Day 23 🎄</h1>
+<div class="container">
 
-    <p>
-        This surprise isn't ready yet...
-    </p>
+<div class="card">
+
+<h1>
+🎅 Who Kidnapped Santa?
+</h1>
+
+<p>
+
+Scratch away the clues and solve
+the mystery.
+
+</p>
+
+<div
+    id="progress"
+    class="progress">
+
+Clues Found: 0 / 5
+
+</div>
+
+<div class="clues">
+
+<div class="clue-card">
+<div class="clue-content">
+The suspect was spotted inside Santa's workshop.
+</div>
+<canvas></canvas>
+</div>
+
+<div class="clue-card">
+<div class="clue-content">
+Tiny glitter footprints were found nearby.
+</div>
+<canvas></canvas>
+</div>
+
+<div class="clue-card">
+<div class="clue-content">
+A red-and-green hat was left behind.
+</div>
+<canvas></canvas>
+</div>
+
+<div class="clue-card">
+<div class="clue-content">
+The suspect complained about snack shortages.
+</div>
+<canvas></canvas>
+</div>
+
+<div class="clue-card">
+<div class="clue-content">
+The handwriting matched an elf training book.
+</div>
+<canvas></canvas>
+</div>
+
+</div>
+
+<div
+    id="solve"
+    class="hidden">
+
+<h2>
+
+🕵️ Who Did It?
+
+</h2>
+
+<div class="suspects">
+
+<button
+    class="suspect"
+    onclick="solve(this,false)">
+🎁 The Toymaker
+</button>
+
+<button
+    class="suspect"
+    onclick="solve(this,false)">
+🦌 Rudolph
+</button>
+
+<button
+    class="suspect"
+    onclick="solve(this,true)">
+🎄 Naughty Elf
+</button>
+
+<button
+    class="suspect"
+    onclick="solve(this,false)">
+🍪 Mrs Claus
+</button>
+
+<button
+    class="suspect"
+    onclick="solve(this,false)">
+❄️ Frosty
+</button>
+
+</div>
+
+</div>
+
+<div
+    id="result"
+    class="hidden">
+
+<h2>
+
+🎉 Mystery Solved!
+
+</h2>
+
+<p>
+
+The Naughty Elf hid Santa inside
+the Hot Chocolate Hut after Santa
+forgot Elf Snack Day!
+
+</p>
+
+<button
+    onclick="showVoucher()">
+
+🎁 Reveal Prize
+
+</button>
+
+</div>
+
+<div
+    id="voucher"
+    class="hidden">
+
+<div class="voucher">
+
+<h2>
+
+☕ Christmas Detective Reward ☕
+
+</h2>
+
+<p>
+
+Congratulations Detective!
+
+</p>
+
+<p>
+
+Redeemable for:
+
+</p>
+
+<p>
+
+🎬 Christmas Movie Night<br>
+☕ Hot Chocolate<br>
+❤️ Quality Time Together
+
+</p>
+
+</div>
+
+<div class="footer">
+
+❤️ 25 Days ❤️<br>
+of Christmas
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<audio id="music">
+
+    <source
+        src="audio/dec23-mystery.mp3"
+        type="audio/mpeg">
+
+</audio>
+    
+<script>
+
+let cluesFound = 0;
+
+let musicStarted =
+    false;
+
+function startMusic() {
+
+    if (musicStarted)
+        return;
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    music.volume = 0.2;
+
+    music.play()
+        .catch(() => {});
+
+    musicStarted =
+        true;
+
+}
+    
+function initialiseScratch(
+    canvas
+) {
+
+    const ctx =
+        canvas.getContext(
+            "2d"
+        );
+
+    
+    canvas.width =
+        canvas.parentElement
+            .offsetWidth;
+
+    canvas.height =
+        canvas.parentElement
+            .offsetHeight;
+
+    ctx.fillStyle =
+        "#999";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    ctx.fillStyle =
+        "white";
+
+    ctx.font =
+        "bold 20px Arial";
+
+    ctx.textAlign =
+        "center";
+
+    ctx.fillText(
+        "SCRATCH",
+        canvas.width / 2,
+        canvas.height / 2
+    );
+
+    let scratching =
+        false;
+
+    function scratch(
+        x,
+        y
+    ) {
+
+        ctx.globalCompositeOperation =
+            "destination-out";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            x,
+            y,
+            20,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+    }
+
+    canvas.addEventListener(
+        "mousedown",
+        () => {
+    
+            startMusic();
+    
+            scratching = true;
+    
+        }
+    );
+
+    canvas.addEventListener(
+        "mouseup",
+        () => {
+
+            scratching = false;
+
+            revealCheck();
+
+        }
+    );
+
+    canvas.addEventListener(
+        "mousemove",
+        e => {
+
+            if (!scratching)
+                return;
+
+            scratch(
+                e.offsetX,
+                e.offsetY
+            );
+
+        }
+    );
+
+    canvas.addEventListener(
+        "touchstart",
+        () => {
+    
+            startMusic();
+    
+            scratching = true;
+    
+        }
+    );
+
+    canvas.addEventListener(
+        "touchend",
+        () => {
+
+            scratching = false;
+
+            revealCheck();
+
+        }
+    );
+
+    canvas.addEventListener(
+        "touchmove",
+        e => {
+
+            const rect =
+                canvas
+                .getBoundingClientRect();
+
+            scratch(
+
+                e.touches[0].clientX
+                - rect.left,
+
+                e.touches[0].clientY
+                - rect.top
+
+            );
+
+        }
+    );
+
+    let counted =
+        false;
+
+    function revealCheck() {
+
+        if (counted)
+            return;
+
+        counted = true;
+
+        cluesFound++;
+
+        document
+            .getElementById(
+                "progress"
+            )
+            .textContent =
+
+            `Clues Found: ${cluesFound} / 5`;
+
+        if (
+            cluesFound === 5
+        ) {
+
+            document
+                .getElementById(
+                    "solve"
+                )
+                .classList.remove(
+                    "hidden"
+                );
+
+        }
+
+    }
+
+}
+
+document
+.querySelectorAll(
+    "canvas"
+)
+.forEach(
+    initialiseScratch
+);
+
+function solve(
+    button,
+    correct
+) {
+
+    if (correct) {
+
+        button.classList.add(
+            "correct"
+        );
+
+        setTimeout(
+            () => {
+
+                document
+                    .getElementById(
+                        "result"
+                    )
+                    .classList.remove(
+                        "hidden"
+                    );
+
+            },
+            800
+        );
+
+    } else {
+
+        button.classList.add(
+            "wrong"
+        );
+
+    }
+
+}
+
+function showVoucher() {
+
+    document
+        .getElementById(
+            "voucher"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+}
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        if (!music)
+            return;
+
+        if (document.hidden) {
+
+            music.pause();
+
+        } else {
+
+            music.play()
+                .catch(() => {});
+
+        }
+
+    }
+);
+
+setInterval(() => {
+
+    const snow =
+        document.createElement(
+            "div"
+        );
+
+    snow.className =
+        "snow";
+
+    snow.textContent =
+        "❄";
+
+    snow.style.left =
+        Math.random() *
+        100 + "vw";
+
+    snow.style.fontSize =
+        (
+            10 +
+            Math.random() * 15
+        ) + "px";
+
+    const duration =
+        6 +
+        Math.random() * 5;
+
+    snow.style.animationDuration =
+        duration + "s";
+
+    document.body
+        .appendChild(
+            snow
+        );
+
+    setTimeout(
+        () => snow.remove(),
+        duration * 1000
+    );
+
+}, 400);
+    
+</script>
 
 </body>
+
 </html>
