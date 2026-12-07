@@ -243,24 +243,17 @@ canvas {
 
 <p>
 
-Scratch away the clues and solve
-the mystery.
+Santa has been kidnapped!<br><br>
+The North Pole needs your help - scratch away the clues and solve
+the mystery!
 
 </p>
-
-<div
-    id="progress"
-    class="progress">
-
-Clues Found: 0 / 5
-
-</div>
 
 <div class="clues">
 
 <div class="clue-card">
 <div class="clue-content">
-The suspect was clearly comfortable around santa's sleigh
+The suspect liked the warmth of the kitchen
 </div>
 <canvas></canvas>
 </div>
@@ -274,14 +267,14 @@ Shoe prints were found nearby
 
 <div class="clue-card">
 <div class="clue-content">
-Mrs Claus stated she had been feeding the reindeer
+Mrs Claus claims she had been feeding the reindeer
 </div>
 <canvas></canvas>
 </div>
 
 <div class="clue-card">
 <div class="clue-content">
-The suspect complained about snack shortages
+You find a note demanding more snacks
 </div>
 <canvas></canvas>
 </div>
@@ -301,7 +294,7 @@ The handwriting matched a toymaking training book
 
 <h2>
 
-🕵️ Who Did It?
+🕵️ You've uncovered the clues - which suspect kidnapped Santa??
 
 </h2>
 
@@ -310,7 +303,7 @@ The handwriting matched a toymaking training book
 <button
     class="suspect"
     onclick="solve(this,false)">
-👩‍🍳 North Pole Chef
+👩‍🍳 Chef Ginny
 </button>
 
 <button
@@ -334,7 +327,7 @@ The handwriting matched a toymaking training book
 <button
     class="suspect"
     onclick="solve(this,false)">
-⛄ Frosty
+⛄ Frosty the Snowman
 </button>
 
 </div>
@@ -608,14 +601,6 @@ function initialiseScratch(
         counted = true;
 
         cluesFound++;
-
-        document
-            .getElementById(
-                "progress"
-            )
-            .textContent =
-
-            `Clues Found: ${cluesFound} / 5`;
 
         if (
             cluesFound === 5
