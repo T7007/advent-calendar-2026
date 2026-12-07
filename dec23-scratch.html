@@ -12,6 +12,12 @@
 
 <style>
 
+html {
+
+    scroll-behavior: smooth;
+
+}
+      
 body {
 
     margin: 0;
@@ -602,17 +608,31 @@ function initialiseScratch(
 
         cluesFound++;
 
-        if (
-            cluesFound === 5
-        ) {
-
-            document
-                .getElementById(
-                    "solve"
-                )
-                .classList.remove(
+            if (
+                cluesFound === 5
+            ) {
+            
+                const solve =
+                    document.getElementById(
+                        "solve"
+                    );
+            
+                solve.classList.remove(
                     "hidden"
                 );
+            
+                setTimeout(() => {
+            
+                    solve.scrollIntoView({
+            
+                        behavior: "smooth",
+                        block: "center"
+            
+                    });
+            
+                }, 500);
+            
+            }
 
         }
 
@@ -639,20 +659,28 @@ function solve(
             "correct"
         );
 
-        setTimeout(
-            () => {
-
-                document
-                    .getElementById(
-                        "result"
-                    )
-                    .classList.remove(
+            setTimeout(
+                () => {
+            
+                    const result =
+                        document.getElementById(
+                            "result"
+                        );
+            
+                    result.classList.remove(
                         "hidden"
                     );
-
-            },
-            800
-        );
+            
+                    result.scrollIntoView({
+            
+                        behavior: "smooth",
+                        block: "center"
+            
+                    });
+            
+                },
+                800
+            );
 
     } else {
 
@@ -666,13 +694,25 @@ function solve(
 
 function showVoucher() {
 
-    document
-        .getElementById(
+    const voucher =
+        document.getElementById(
             "voucher"
-        )
-        .classList.remove(
-            "hidden"
         );
+
+    voucher.classList.remove(
+        "hidden"
+    );
+
+    setTimeout(() => {
+
+        voucher.scrollIntoView({
+
+            behavior: "smooth",
+            block: "center"
+
+        });
+
+    }, 250);
 
 }
 
