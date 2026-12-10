@@ -77,7 +77,9 @@ body {
     z-index: 1000;
 
     transform:
-        scale(2);
+        scale(1.8);
+
+    opacity: 1;
 
     box-shadow:
         0 0 30px white,
@@ -461,9 +463,6 @@ function animate() {
 
 animate();
 
-let featuredIndex =
-    0;
-
 setInterval(() => {
 
     document
@@ -480,25 +479,37 @@ setInterval(() => {
             }
         );
 
-    memories[
-        featuredIndex
-    ]
-    .element
-    .classList.add(
-        "featured"
-    );
+    const count =
 
-    featuredIndex++;
+        1 +
+        Math.floor(
+            Math.random() * 3
+        );
 
-    if (
-        featuredIndex > 4
+    for (
+        let i = 0;
+        i < count;
+        i++
     ) {
 
-        featuredIndex = 0;
+        const randomPhoto =
+
+            memories[
+                Math.floor(
+                    Math.random() *
+                    memories.length
+                )
+            ];
+
+        randomPhoto
+            .element
+            .classList.add(
+                "featured"
+            );
 
     }
 
-}, 7000);
+}, 6000);
 
 let musicStarted =
     false;
