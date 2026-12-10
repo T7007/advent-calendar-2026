@@ -432,23 +432,28 @@ const rows = [
     2
 
 ];
-
+      
 const photoSize =
     document
         .querySelector(".memory")
         .offsetWidth;
+
+const treeScale = 0.4;
+
+const treePhotoSize =
+    photoSize * treeScale;
       
 const overlap =
-    photoSize * 0.5;
+    treePhotoSize * 0.2;
 
 const tileSpacing =
-    photoSize - overlap;
+    treePhotoSize - overlap;
       
 const widestRow =
     Math.max(...rows);
 
 const treeWidth =
-    photoSize +
+    treePhotoSize +
     (
         widestRow - 1
     ) * tileSpacing;
@@ -767,6 +772,15 @@ document
 
         assembling = true;
 
+            memories.forEach(
+                memory => {
+            
+                    memory.element.style.transform =
+                        `scale(${treeScale})`;
+            
+                }
+            );
+          
             document
                 .querySelectorAll(
                     ".memory"
