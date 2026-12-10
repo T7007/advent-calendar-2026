@@ -357,6 +357,13 @@ const memories = [];
 
 let assembling = false;
 
+const widestRow =
+    Math.max(...rows);
+
+const treeWidth =
+    widestRow *
+    (tileSize - overlap);
+      
 const centreX =
     window.innerWidth / 2;
 
@@ -459,7 +466,9 @@ const overlap = 10;
 
 const treeTop = 200;
 
-const treeOffsetX = 0;
+const treeOffsetX =
+    (window.innerWidth - treeWidth)
+    / 2;
 
 let index = 0;
 
@@ -470,13 +479,9 @@ rows.forEach((count,row) => {
         count *
         (tileSize - overlap);
 
-    const startX =
-      
-        (window.innerWidth / 2)
-        -
-        (width / 2)
-        +
-        treeOffsetX;
+      const startX =
+          treeOffsetX +
+          (treeWidth - width) / 2;
 
     for (
         let col = 0;
