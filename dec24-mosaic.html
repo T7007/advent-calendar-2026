@@ -564,10 +564,12 @@ function animate() {
             }
 
             memory.element.style.left =
-                x + "px";
-
+                (x - photoSize / 2)
+                + "px";
+            
             memory.element.style.top =
-                y + "px";
+                (y - photoSize / 2)
+                + "px";
 
         }
     );
@@ -820,9 +822,12 @@ document
                 "tree-star"
             );
       
-        star.style.left =
-            (treeTargets[0].x + 20)
-            + "px";
+      star.style.left =
+          (
+              treeTargets[0].x
+              - 32
+          )
+          + "px";
       
         star.style.top =
             (treeTargets[0].y - 60)
