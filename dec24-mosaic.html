@@ -564,12 +564,17 @@ function animate() {
             
             }
 
+            const renderSize =
+                assembling
+                ? treePhotoSize
+                : photoSize;
+            
             memory.element.style.left =
-                (x - photoSize / 2)
+                (x - renderSize / 2)
                 + "px";
             
             memory.element.style.top =
-                (y - photoSize / 2)
+                (y - renderSize / 2)
                 + "px";
 
         }
