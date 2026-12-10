@@ -489,14 +489,12 @@ rows.forEach((count,row) => {
             x:
 
                 startX +
-                col * tileSpacing +
-                photoSize / 2,
+                col * tileSpacing,
 
             y:
 
                 treeTop +
-                row * tileSpacing +
-                photoSize / 2
+                row * tileSpacing
 
         });
 
@@ -505,10 +503,12 @@ rows.forEach((count,row) => {
     }
 
       console.log(
+          "Top tile",
           treeTargets[0].x
       );
-
+      
       console.log(
+          "Screen centre",
           window.innerWidth / 2
       );
       
