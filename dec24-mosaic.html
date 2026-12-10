@@ -835,12 +835,17 @@ document
                 "tree-star"
             );
       
-      star.style.left =
-          (
-              treeTargets[0].x
-              - 32
-          )
-          + "px";
+        requestAnimationFrame(() => {
+      
+            star.style.left =
+                (
+                    treeTargets[0].x
+                    -
+                    star.offsetWidth / 2
+                )
+                + "px";
+      
+        });
       
         star.style.top =
             (treeTargets[0].y - 60)
