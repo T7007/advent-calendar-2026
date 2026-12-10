@@ -7,7 +7,7 @@
 <meta name="viewport"
       content="width=device-width, initial-scale=1.0">
 
-<title>Day 24 - A Year of Memories</title>
+<title>Day 24 - Years of Memories</title>
 
 <style>
 
@@ -169,6 +169,12 @@ body {
 
 }
 
+#start-overlay {
+
+    transition:
+        opacity 1s ease;
+}
+      
 </style>
 
 </head>
@@ -187,6 +193,35 @@ body {
 
 </div>
 
+<div
+    id="start-overlay"
+    style="
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.6);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        z-index:5000;
+        cursor:pointer;
+    ">
+
+    <div
+        style="
+            background:white;
+            color:#14213d;
+            padding:25px;
+            border-radius:20px;
+            font-size:1.3rem;
+            font-weight:bold;
+        ">
+
+        ❤️ Tap To Begin ❤️
+
+    </div>
+
+</div>
+      
 <div id="scene"></div>
 
 <button
@@ -534,11 +569,32 @@ function startMusic() {
 
 }
 
-document.addEventListener(
-    "pointerdown",
-    startMusic,
-    { once:true }
-);
+document
+    .getElementById(
+        "start-overlay"
+    )
+    .addEventListener(
+        "click",
+        () => {
+
+            startMusic();
+
+            const overlay =
+            
+                document.getElementById(
+                    "start-overlay"
+                );
+            
+            overlay.style.opacity = 0;
+            
+            setTimeout(() => {
+            
+                overlay.remove();
+            
+            }, 1000);
+
+        }
+    );
 
 document.addEventListener(
     "visibilitychange",
