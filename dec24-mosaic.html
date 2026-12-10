@@ -761,6 +761,20 @@ document
 
         assembling = true;
 
+            document
+                .querySelectorAll(
+                    ".memory"
+                )
+                .forEach(
+                    photo => {
+            
+                        photo.classList.remove(
+                            "featured"
+                        );
+            
+                    }
+                );
+          
             clearInterval(
                 featuredInterval
             );
@@ -790,15 +804,6 @@ document
       
         star.style.top =
             "105px";
-
-            setTimeout(() => {
-            
-                star.style.opacity = 1;
-            
-                star.style.transform =
-                    "scale(1.2)";
-            
-            }, 3500);
           
         document
             .getElementById(
@@ -842,7 +847,16 @@ document
         );
 
         setTimeout(() => {
-
+      
+            star.style.opacity = 1;
+      
+            star.style.transform =
+                "scale(1.4)";
+      
+        }, 8000);
+          
+        setTimeout(() => {
+              
             const message =
                 document.getElementById(
                     "final-message"
@@ -855,24 +869,10 @@ document
             
                 message.style.opacity =
                     "1";
-
-            document
-                .querySelectorAll(
-                    ".featured"
-                )
-                .forEach(
-                    photo => {
-            
-                        photo.classList.remove(
-                            "featured"
-                        );
-            
-                    }
-                );
                   
             }, 50);
 
-        }, 8000);
+        }, 9500);
 
     }
 );
