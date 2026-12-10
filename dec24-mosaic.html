@@ -182,24 +182,29 @@ body {
 
     position: fixed;
 
-    font-size: 4rem;
-
     opacity: 0;
 
     z-index: 2500;
 
     pointer-events: none;
 
+    transform:
+        translateX(-50%)
+        scale(.5);
+
     transition:
         opacity 2s ease,
         transform 2s ease;
 
-    transform:
-        scale(.5);
+}
+
+#tree-star-inner {
+
+    font-size: 4rem;
 
     animation:
         starTwinkle 1.5s infinite alternate;
-      
+
 }
 
 @keyframes starTwinkle {
@@ -287,11 +292,10 @@ body {
 
 </button>
 
-<div
-    id="tree-star">
-
-    ⭐
-
+<div id="tree-star">
+    <div id="tree-star-inner">
+        ⭐
+    </div>
 </div>
       
 <div
@@ -829,12 +833,7 @@ document
             star.getBoundingClientRect().width;
       
         star.style.left =
-            (
-                treeTargets[0].x
-                -
-                starWidth / 2
-            )
-            + "px";
+            treeTargets[0].x + "px";
 
       
       console.log(
@@ -907,7 +906,7 @@ document
             star.style.opacity = 1;
       
             star.style.transform =
-                "scale(1.4)";
+                "translateX(-50%) scale(1.4)";
       
         }, 2000);
           
