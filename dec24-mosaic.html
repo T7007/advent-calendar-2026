@@ -432,11 +432,15 @@ const rows = [
     2
 
 ];
-      
-const tileSize = 40;
-const overlap = 8;
 
-const photoSize = 110;
+const photoSize =
+    document
+        .querySelector(".memory")
+        .offsetWidth;
+      
+const overlap =
+    photoSize * 0.2;
+
 const tileSpacing =
     photoSize - overlap;
       
@@ -444,7 +448,10 @@ const widestRow =
     Math.max(...rows);
 
 const treeWidth =
-    widestRow * tileSpacing;
+    photoSize +
+    (
+        widestRow - 1
+    ) * tileSpacing;
       
 const treeTop = 200;
 
