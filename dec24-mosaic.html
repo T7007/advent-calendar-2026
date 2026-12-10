@@ -236,12 +236,18 @@ body {
     style="
         display:none;
         position:fixed;
-        bottom:40px;
-        width:100%;
+        inset:0;
+        background:rgba(0,0,0,.75);
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
         text-align:center;
         z-index:3000;
         color:white;
-        font-size:1.2rem;
+        font-size:1.4rem;
+        backdrop-filter:blur(8px);
+        line-height:1.7;
     ">
 
     ❤️<br><br>
@@ -371,11 +377,11 @@ const rows = [
 
 ];
 
-const tileSize = 90;
+const tileSize = 60;
 
-const overlap = 15;
+const overlap = 12;
 
-const treeTop = 120;
+const treeTop = 150;
 
 let index = 0;
 
