@@ -176,12 +176,11 @@ body {
 <div class="title">
 
     <h1>
-        ❤️ A Year Of Memories ❤️
+        ❤️ The Best Memories ❤️
     </h1>
 
     <p>
-        Every adventure. Every laugh.
-        Every moment.
+        Our lives in a snowglobe - so many great times!
     </p>
 
 </div>
@@ -191,10 +190,35 @@ body {
 <button
     id="assemble">
 
-    ✨ Bring The Memories Together ✨
+    ✨ Bring Them All Together ✨
 
 </button>
 
+<div
+    id="final-message"
+    style="
+        display:none;
+        position:fixed;
+        bottom:40px;
+        width:100%;
+        text-align:center;
+        z-index:3000;
+        color:white;
+        font-size:1.2rem;
+    ">
+
+    ❤️<br><br>
+
+    This Christmas<br>
+    Every Christmas<br>
+    All the Christmases<br><br>
+
+    Merry Christmas<br><br>
+
+    ❤️
+
+</div>
+      
 <audio id="music">
 
     <source
@@ -232,6 +256,8 @@ for (
 
 const memories = [];
 
+let assembling = false;
+
 const centreX =
     window.innerWidth / 2;
 
@@ -257,6 +283,18 @@ photos.forEach(
 
         memories.push({
 
+            currentX:
+                centreX,
+            
+            currentY:
+                centreY,
+            
+            targetX:
+                0,
+            
+            targetY:
+                0,
+              
             element: img,
 
             angle:
@@ -279,6 +317,76 @@ photos.forEach(
     }
 );
 
+const treeTargets = [];
+
+const rows = [
+
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    2,
+    2
+
+];
+
+const tileSize = 90;
+
+const overlap = 15;
+
+const treeTop = 120;
+
+let index = 0;
+
+rows.forEach((count,row) => {
+
+    const width =
+
+        count *
+        (tileSize - overlap);
+
+    const startX =
+
+        (window.innerWidth / 2)
+        -
+        (width / 2);
+
+    for (
+        let col = 0;
+        col < count;
+        col++
+    ) {
+
+        treeTargets.push({
+
+            x:
+
+                startX +
+
+                col *
+
+                (tileSize - overlap),
+
+            y:
+
+                treeTop +
+
+                row *
+
+                (tileSize - overlap)
+
+        });
+
+        index++;
+
+    }
+
+});
+      
 function animate() {
 
     memories.forEach(
@@ -287,25 +395,54 @@ function animate() {
             memory.angle +=
                 memory.speed;
 
-            const x =
-
-                centreX +
-
-                Math.cos(
-                    memory.angle
-                )
-                *
-                memory.radius;
-
-            const y =
-
-                centreY +
-
-                Math.sin(
-                    memory.angle
-                )
-                *
-                memory.radius;
+            let x;
+            let y;
+            
+            if (!assembling) {
+            
+                x =
+            
+                    centreX +
+            
+                    Math.cos(
+                        memory.angle
+                    )
+                    *
+                    memory.radius;
+            
+                y =
+            
+                    centreY +
+            
+                    Math.sin(
+                        memory.angle
+                    )
+                    *
+                    memory.radius;
+            
+            } else {
+            
+                memory.currentX +=
+            
+                    (
+                        memory.targetX -
+                        memory.currentX
+                    ) * 0.04;
+            
+                memory.currentY +=
+            
+                    (
+                        memory.targetY -
+                        memory.currentY
+                    ) * 0.04;
+            
+                x =
+                    memory.currentX;
+            
+                y =
+                    memory.currentY;
+            
+            }
 
             memory.element.style.left =
                 x + "px";
@@ -471,11 +608,84 @@ document
     "click",
     () => {
 
-        alert(
-            "Tree assembly arrives in Version 2 🎄"
-        );
+      memories.forEach(
+          (
+              memory,
+              index
+          ) => {
+      
+              memory.targetX =
+                  treeTargets[
+                      index
+                  ].x;
+      
+              memory.targetY =
+                  treeTargets[
+                      index
+                  ].y;
+      
+          }
+      );
+          
+      assembling = true;
+      
+      document
+          .getElementById(
+              "assemble"
+          )
+          .style.display =
+          "none";
 
+      memories.forEach(
+          (
+              memory,
+              index
+          ) => {
+      
+              if (
+                  index === 0
+              ) {
+      
+                  memory.element.style.filter =
+      
+                      "sepia(.7) saturate(2) brightness(1.4)";
+      
+              }
+      
+              else if (
+                  index >= 35
+              ) {
+      
+                  memory.element.style.filter =
+      
+                      "sepia(.5)";
+      
+              }
+      
+              else {
+      
+                  memory.element.style.filter =
+      
+                      "hue-rotate(80deg) saturate(1.2)";
+      
+              }
+      
+          }
+      );
+          
     }
+
+      setTimeout(() => {
+      
+          document
+              .getElementById(
+                  "final-message"
+              )
+              .style.display =
+              "block";
+      
+      }, 8000);
+      
 );
 
 </script>
