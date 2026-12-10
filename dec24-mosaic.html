@@ -174,7 +174,52 @@ body {
     transition:
         opacity 1s ease;
 }
+
+#tree-star {
+
+    position: fixed;
+
+    font-size: 4rem;
+
+    opacity: 0;
+
+    z-index: 2500;
+
+    pointer-events: none;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+    transform:
+        scale(.5);
+
+    animation:
+        starTwinkle 1.5s infinite alternate;
       
+}
+
+@keyframes starTwinkle {
+
+    from {
+
+        filter:
+            drop-shadow(
+                0 0 10px gold
+            );
+    }
+
+    to {
+
+        filter:
+            drop-shadow(
+                0 0 30px gold
+            );
+
+    }
+
+}     
+
 </style>
 
 </head>
@@ -231,6 +276,13 @@ body {
 
 </button>
 
+<div
+    id="tree-star">
+
+    ⭐
+
+</div>
+      
 <div
     id="final-message"
     style="
@@ -698,6 +750,18 @@ document
 
         assembling = true;
 
+        const star =
+            document.getElementById(
+                "tree-star"
+            );
+      
+        star.style.left =
+            (window.innerWidth / 2 - 35)
+            + "px";
+      
+        star.style.top =
+            "105px";
+          
         document
             .getElementById(
                 "assemble"
