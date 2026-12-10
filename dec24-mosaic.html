@@ -503,16 +503,6 @@ rows.forEach((count,row) => {
         index++;
 
     }
-
-      console.log(
-          "Top tile",
-          treeTargets[0].x
-      );
-      
-      console.log(
-          "Screen centre",
-          window.innerWidth / 2
-      );
       
 });
       
@@ -845,7 +835,23 @@ document
                 starWidth / 2
             )
             + "px";
+
       
+      console.log(
+          "Screen centre",
+          window.innerWidth / 2
+      );
+          
+      console.log(
+          "Top tile Centre",
+          treeTargets[0].x
+      );
+
+      console.log(
+          "Star Left",
+          star.style.left
+      );
+          
         star.style.top =
             (treeTargets[0].y - 60)
             + "px";
