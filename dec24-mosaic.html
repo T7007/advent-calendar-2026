@@ -440,6 +440,8 @@ const overlap = 10;
 
 const treeTop = 150;
 
+const treeOffsetX = -100;
+
 let index = 0;
 
 rows.forEach((count,row) => {
@@ -450,10 +452,12 @@ rows.forEach((count,row) => {
         (tileSize - overlap);
 
     const startX =
-
+      
         (window.innerWidth / 2)
         -
-        (width / 2);
+        (width / 2)
+        +
+        treeOffsetX;
 
     for (
         let col = 0;
