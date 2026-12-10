@@ -470,9 +470,9 @@ let index = 0;
 
 rows.forEach((count,row) => {
 
-    const width =
-
-        count * tileSpacing;
+      const width =
+          treePhotoSize +
+          (count - 1) * tileSpacing;
 
       const startX =
           treeOffsetX +
