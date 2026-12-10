@@ -826,7 +826,21 @@ document
             
                 message.style.opacity =
                     "1";
+
+            document
+                .querySelectorAll(
+                    ".featured"
+                )
+                .forEach(
+                    photo => {
             
+                        photo.classList.remove(
+                            "featured"
+                        );
+            
+                    }
+                );
+                  
             }, 50);
 
         }, 8000);
