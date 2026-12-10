@@ -1,15 +1,907 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Coming Soon</title>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Day 24 - Years of Memories</title>
+
+<style>
+
+html,
+body {
+
+    margin: 0;
+
+    overflow: hidden;
+
+    width: 100%;
+
+    height: 100%;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle,
+            #14213d,
+            #091224
+        );
+
+    color: white;
+}
+
+#scene {
+
+    position: relative;
+
+    width: 100vw;
+
+    height: 100vh;
+
+    overflow: hidden;
+}
+
+.memory {
+
+    position: absolute;
+
+    width: 110px;
+
+    height: 110px;
+
+    border-radius: 12px;
+
+    border: 4px solid white;
+
+    object-fit: cover;
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,.25);
+
+    transition:
+        transform 2s ease,
+        z-index 2s ease,
+        box-shadow 2s ease;
+
+    user-select: none;
+
+    pointer-events: none;
+
+    transform-origin: center center;
+      
+}
+
+.featured {
+
+    z-index: 1000;
+
+    transform:
+        scale(1.8);
+
+    opacity: 1;
+
+    box-shadow:
+        0 0 30px white,
+        0 0 60px gold;
+}
+
+.title {
+
+    position: fixed;
+
+    top: 20px;
+
+    width: 100%;
+
+    text-align: center;
+
+    z-index: 2000;
+}
+
+.title h1 {
+
+    margin-bottom: 0;
+}
+
+.title p {
+
+    margin-top: 6px;
+}
+
+#assemble {
+
+    position: fixed;
+
+    bottom: 30px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    padding: 14px 24px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: white;
+
+    color: #14213d;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    z-index: 2000;
+}
+
+.snow {
+
+    position: fixed;
+
+    pointer-events: none;
+
+    color: white;
+
+    top: -20px;
+
+    z-index: 1;
+
+    animation:
+        snowfall linear;
+}
+
+@keyframes snowfall {
+
+    from {
+
+        transform:
+            translateY(-20px);
+    }
+
+    to {
+
+        transform:
+            translateY(110vh);
+    }
+
+}
+
+#start-overlay {
+
+    transition:
+        opacity 1s ease;
+}
+
+#tree-star {
+
+    position: fixed;
+
+    opacity: 0;
+
+    z-index: 2500;
+
+    pointer-events: none;
+
+    transform:
+        translateX(-50%)
+        scale(.5);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+}
+
+#tree-star-inner {
+
+    font-size: 4rem;
+
+    animation:
+        starTwinkle 1.5s infinite alternate;
+
+}
+
+@keyframes starTwinkle {
+
+    from {
+
+        filter:
+            drop-shadow(
+                0 0 10px gold
+            );
+    }
+
+    to {
+
+        filter:
+            drop-shadow(
+                0 0 30px gold
+            );
+
+    }
+
+}     
+
+#final-message {
+
+    opacity: 0;
+
+    transition:
+        opacity 3s ease;
+}
+      
+</style>
+
 </head>
+
 <body>
 
-    <h1>🎄 Christmas Day! 🎄</h1>
+<div class="title">
+
+    <h1>
+        💃 The Best Memories 🕺
+    </h1>
 
     <p>
-        This surprise isn't ready yet...
+        Our snowglobe - so many great times!
     </p>
+
+</div>
+
+<div
+    id="start-overlay"
+    style="
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.6);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        z-index:5000;
+        cursor:pointer;
+    ">
+
+    <div
+        style="
+            background:white;
+            color:#14213d;
+            padding:25px;
+            border-radius:20px;
+            font-size:1.3rem;
+            font-weight:bold;
+        ">
+
+        🎄 Tap To Begin 🎄
+
+    </div>
+
+</div>
+      
+<div id="scene"></div>
+
+<button
+    id="assemble">
+
+    ✨ Bring Them All Together ✨
+
+</button>
+
+<div id="tree-star">
+    <div id="tree-star-inner">
+        ⭐
+    </div>
+</div>
+      
+<div
+    id="final-message"
+    style="
+        display:none;
+        position:fixed;
+        bottom:20px;
+        width:100%;
+        text-align:center;
+        z-index:3000;
+        color:white;
+        font-size:1.4rem;
+        text-shadow:
+            0 0 12px rgba(0,0,0,.8);
+        line-height:1.8;
+    ">
+      
+    <h1>
+    This Christmas<br>
+    Every Christmas<br>
+    Merry Christmas
+    </h1>
+      
+</div>
+      
+<audio id="music">
+
+    <source
+        src="audio/dec24-christmas-eve.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+<script>
+
+let featuredInterval;
+      
+const scene =
+    document.getElementById(
+        "scene"
+    );
+
+const photos = [];
+
+for (
+    let i = 1;
+    i <= 40;
+    i++
+) {
+
+    const num =
+        String(i)
+        .padStart(2,"0");
+
+    photos.push(
+
+        `images/dec24-photo${num}.jpg`
+
+    );
+
+}
+
+const memories = [];
+
+let assembling = false;
+
+const centreX =
+    window.innerWidth / 2;
+
+const centreY =
+    window.innerHeight / 2;
+
+photos.forEach(
+    (src,index) => {
+
+        const img =
+            document.createElement(
+                "img"
+            );
+
+        img.src = src;
+
+        img.className =
+            "memory";
+
+        scene.appendChild(
+            img
+        );
+
+        memories.push({
+
+            currentX:
+                centreX,
+            
+            currentY:
+                centreY,
+            
+            targetX:
+                0,
+            
+            targetY:
+                0,
+              
+            element: img,
+
+            angle:
+                Math.random() *
+                Math.PI * 2,
+
+            radius:
+                100 +
+                Math.random() * 300,
+
+            speed:
+                0.001 +
+                Math.random() * 0.004,
+
+            offset:
+                Math.random() * 200
+
+        });
+
+    }
+);
+
+const treeTargets = [];
+
+const rows = [
+
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    2,
+    2
+
+];
+      
+const photoSize =
+    document
+        .querySelector(".memory")
+        .offsetWidth;
+
+const treeScale = 0.4;
+
+const treePhotoSize =
+    photoSize * treeScale;
+      
+const overlap =
+    treePhotoSize * 0.2;
+
+const tileSpacing =
+    treePhotoSize - overlap;
+      
+const widestRow =
+    Math.max(...rows);
+
+const treeWidth =
+    treePhotoSize +
+    (
+        widestRow - 1
+    ) * tileSpacing;
+      
+const treeTop = 200;
+
+const treeOffsetX =
+    (window.innerWidth - treeWidth)
+    / 2;
+
+let index = 0;
+
+rows.forEach((count,row) => {
+
+      const width =
+          treePhotoSize +
+          (count - 1) * tileSpacing;
+
+      const startX =
+          treeOffsetX +
+          (treeWidth - width) / 2;
+
+    for (
+        let col = 0;
+        col < count;
+        col++
+    ) {
+
+        treeTargets.push({
+
+            x:
+
+                startX +
+                col * tileSpacing +
+                treePhotoSize / 2,
+
+            y:
+
+                treeTop +
+                row * tileSpacing +
+                treePhotoSize / 2
+
+        });
+
+        index++;
+
+    }
+      
+});
+      
+function animate() {
+
+    memories.forEach(
+        memory => {
+
+            memory.angle +=
+                memory.speed;
+
+            let x;
+            let y;
+            
+            if (!assembling) {
+            
+                x =
+            
+                    centreX +
+            
+                    Math.cos(
+                        memory.angle
+                    )
+                    *
+                    memory.radius;
+            
+                y =
+            
+                    centreY +
+            
+                    Math.sin(
+                        memory.angle
+                    )
+                    *
+                    memory.radius;
+            
+            } else {
+            
+                memory.currentX +=
+            
+                    (
+                        memory.targetX -
+                        memory.currentX
+                    ) * 0.04;
+            
+                memory.currentY +=
+            
+                    (
+                        memory.targetY -
+                        memory.currentY
+                    ) * 0.04;
+            
+                x =
+                    memory.currentX;
+            
+                y =
+                    memory.currentY;
+            
+            }
+
+            const renderSize =
+                photoSize;
+            
+            memory.element.style.left =
+                (x - renderSize / 2)
+                + "px";
+            
+            memory.element.style.top =
+                (y - renderSize / 2)
+                + "px";
+
+        }
+    );
+
+    requestAnimationFrame(
+        animate
+    );
+
+}
+
+animate();
+
+featuredInterval = setInterval(() => {
+
+    document
+        .querySelectorAll(
+            ".featured"
+        )
+        .forEach(
+            photo => {
+
+                photo.classList.remove(
+                    "featured"
+                );
+
+            }
+        );
+
+    const count =
+
+        1 +
+        Math.floor(
+            Math.random() * 3
+        );
+
+    for (
+        let i = 0;
+        i < count;
+        i++
+    ) {
+
+        const randomPhoto =
+
+            memories[
+                Math.floor(
+                    Math.random() *
+                    memories.length
+                )
+            ];
+
+        randomPhoto
+            .element
+            .classList.add(
+                "featured"
+            );
+
+    }
+
+}, 6000);
+
+let musicStarted =
+    false;
+
+function startMusic() {
+
+    if (musicStarted)
+        return;
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+    music.volume = 0.2;
+
+    music.play()
+        .catch(() => {});
+
+    musicStarted =
+        true;
+
+}
+
+document
+    .getElementById(
+        "start-overlay"
+    )
+    .addEventListener(
+        "click",
+        () => {
+
+            startMusic();
+
+            const overlay =
+            
+                document.getElementById(
+                    "start-overlay"
+                );
+            
+            overlay.style.opacity = 0;
+            
+            setTimeout(() => {
+            
+                overlay.remove();
+            
+            }, 1000);
+
+        }
+    );
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        const music =
+            document.getElementById(
+                "music"
+            );
+
+        if (!music)
+            return;
+
+        if (
+            document.hidden
+        ) {
+
+            music.pause();
+
+        } else {
+
+            music.play()
+                .catch(() => {});
+
+        }
+
+    }
+);
+
+setInterval(() => {
+
+    const snow =
+        document.createElement(
+            "div"
+        );
+
+    snow.className =
+        "snow";
+
+    snow.textContent =
+        "❄";
+
+    snow.style.left =
+        Math.random() *
+        100 + "vw";
+
+    snow.style.fontSize =
+        (
+            10 +
+            Math.random() * 18
+        )
+        + "px";
+
+    const duration =
+        6 +
+        Math.random() * 6;
+
+    snow.style.animationDuration =
+        duration + "s";
+
+    document.body
+        .appendChild(
+            snow
+        );
+
+    setTimeout(
+        () => snow.remove(),
+        duration * 1000
+    );
+
+}, 300);
+
+document
+.getElementById(
+    "assemble"
+)
+.addEventListener(
+    "click",
+    () => {
+
+        memories.forEach(
+            (
+                memory,
+                index
+            ) => {
+
+                memory.targetX =
+                    treeTargets[index].x;
+
+                memory.targetY =
+                    treeTargets[index].y;
+
+            }
+        );
+
+        assembling = true;
+
+            memories.forEach(
+                memory => {
+            
+                    memory.element.style.transform =
+                        `scale(${treeScale})`;
+            
+                }
+            );
+          
+            document
+                .querySelectorAll(
+                    ".memory"
+                )
+                .forEach(
+                    photo => {
+            
+                        photo.classList.remove(
+                            "featured"
+                        );
+            
+                    }
+                );
+          
+            clearInterval(
+                featuredInterval
+            );
+            
+            document
+                .querySelectorAll(
+                    ".featured"
+                )
+                .forEach(
+                    photo => {
+            
+                        photo.classList.remove(
+                            "featured"
+                        );
+            
+                    }
+                );
+          
+        const star =
+            document.getElementById(
+                "tree-star"
+            );
+      
+        const starWidth =
+            star.getBoundingClientRect().width;
+      
+        star.style.left =
+            treeTargets[0].x + "px";
+          
+        star.style.top =
+            (treeTargets[0].y - 100)
+            + "px";
+          
+        document
+            .getElementById(
+                "assemble"
+            )
+            .style.display =
+            "none";
+
+        memories.forEach(
+            (
+                memory,
+                index
+            ) => {
+
+                  if (
+                      index >= 36
+                  ) {
+                  
+                      memory.element.style.filter =
+                          "sepia(.5)";
+                  
+                  }
+                  else {
+                  
+                      memory.element.style.filter =
+                          "hue-rotate(80deg) saturate(1.2)";
+                  
+                  }
+
+            }
+        );
+
+        setTimeout(() => {
+      
+            star.style.opacity = 1;
+      
+            star.style.transform =
+                "translateX(-50%) scale(1.4)";
+      
+        }, 2000);
+          
+        setTimeout(() => {
+              
+            const message =
+                document.getElementById(
+                    "final-message"
+                );
+            
+            message.style.display =
+                "block";
+            
+            setTimeout(() => {
+            
+                message.style.opacity =
+                    "1";
+                  
+            }, 50);
+
+        }, 9500);
+
+    }
+);
+
+</script>
 
 </body>
 </html>
