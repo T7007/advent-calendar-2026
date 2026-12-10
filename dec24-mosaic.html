@@ -310,8 +310,7 @@ body {
     <h1>
     This Christmas<br>
     Every Christmas<br>
-    All the Christmases<br><br>
-
+    All the Christmases<br>
     Merry Christmas
     </h1>
       
@@ -438,9 +437,9 @@ const tileSize = 50;
 
 const overlap = 10;
 
-const treeTop = 120;
+const treeTop = 200;
 
-const treeOffsetX = -100;
+const treeOffsetX = -20;
 
 let index = 0;
 
@@ -797,7 +796,7 @@ document
             );
       
         star.style.left =
-            (window.innerWidth / 2 - 100)
+            (window.innerWidth / 2 + treeOffsetX)
             + "px";
       
         star.style.top =
