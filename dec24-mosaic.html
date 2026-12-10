@@ -835,17 +835,16 @@ document
                 "tree-star"
             );
       
-        requestAnimationFrame(() => {
+        const starWidth =
+            star.getBoundingClientRect().width;
       
-            star.style.left =
-                (
-                    treeTargets[0].x
-                    -
-                    star.offsetWidth / 2
-                )
-                + "px";
-      
-        });
+        star.style.left =
+            (
+                treeTargets[0].x
+                -
+                starWidth / 2
+            )
+            + "px";
       
         star.style.top =
             (treeTargets[0].y - 60)
