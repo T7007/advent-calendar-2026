@@ -834,12 +834,6 @@ document
       
         star.style.left =
             treeTargets[0].x + "px";
-
-      
-      console.log(
-          "Screen centre",
-          window.innerWidth / 2
-      );
           
         star.style.top =
             (treeTargets[0].y - 100)
@@ -858,30 +852,20 @@ document
                 index
             ) => {
 
-                if (
-                    index === 0
-                ) {
-
-                    memory.element.style.filter =
-                        "sepia(.7) saturate(2) brightness(1.4)";
-
-                }
-
-                else if (
-                    index >= 35
-                ) {
-
-                    memory.element.style.filter =
-                        "sepia(.5)";
-
-                }
-
-                else {
-
-                    memory.element.style.filter =
-                        "hue-rotate(80deg) saturate(1.2)";
-
-                }
+                  if (
+                      index >= 35
+                  ) {
+                  
+                      memory.element.style.filter =
+                          "sepia(.5)";
+                  
+                  }
+                  else {
+                  
+                      memory.element.style.filter =
+                          "hue-rotate(80deg) saturate(1.2)";
+                  
+                  }
 
             }
         );
