@@ -329,6 +329,8 @@ body {
 
 <script>
 
+let featuredInterval;
+      
 const scene =
     document.getElementById(
         "scene"
@@ -440,7 +442,7 @@ const overlap = 10;
 
 const treeTop = 150;
 
-const treeOffsetX = -100;
+const treeOffsetX = -135;
 
 let index = 0;
 
@@ -565,7 +567,7 @@ function animate() {
 
 animate();
 
-setInterval(() => {
+featuredInterval = setInterval(() => {
 
     document
         .querySelectorAll(
@@ -759,17 +761,44 @@ document
 
         assembling = true;
 
+            clearInterval(
+                featuredInterval
+            );
+            
+            document
+                .querySelectorAll(
+                    ".featured"
+                )
+                .forEach(
+                    photo => {
+            
+                        photo.classList.remove(
+                            "featured"
+                        );
+            
+                    }
+                );
+          
         const star =
             document.getElementById(
                 "tree-star"
             );
       
         star.style.left =
-            (window.innerWidth / 2 - 35)
+            (window.innerWidth / 2 - 135)
             + "px";
       
         star.style.top =
             "105px";
+
+            setTimeout(() => {
+            
+                star.style.opacity = 1;
+            
+                star.style.transform =
+                    "scale(1.2)";
+            
+            }, 3500);
           
         document
             .getElementById(
