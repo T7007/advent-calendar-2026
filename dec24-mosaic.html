@@ -444,7 +444,7 @@ const widestRow =
     Math.max(...rows);
 
 const treeWidth =
-    widestRow * tileSpacing
+    widestRow * tileSpacing;
       
 const treeTop = 200;
 
@@ -458,7 +458,7 @@ rows.forEach((count,row) => {
 
     const width =
 
-        count * tileSpacing
+        count * tileSpacing;
 
       const startX =
           treeOffsetX +
@@ -476,15 +476,13 @@ rows.forEach((count,row) => {
 
                 startX +
 
-                col * tileSpacing
+                col * tileSpacing,
 
             y:
 
                 treeTop +
 
-                row *
-
-                (tileSize - overlap)
+                row * tileSpacing
 
         });
 
