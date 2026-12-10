@@ -357,13 +357,6 @@ const memories = [];
 
 let assembling = false;
 
-const widestRow =
-    Math.max(...rows);
-
-const treeWidth =
-    widestRow *
-    (tileSize - overlap);
-      
 const centreX =
     window.innerWidth / 2;
 
@@ -439,31 +432,17 @@ const rows = [
     2
 
 ];
-
-const treeMinX =
-    Math.min(
-        ...treeTargets.map(
-            t => t.x
-        )
-    );
-
-const treeMaxX =
-    Math.max(
-        ...treeTargets.map(
-            t => t.x
-        )
-    );
-
-const treeCentreX =
-    (
-        treeMinX +
-        treeMaxX
-    ) / 2;
       
 const tileSize = 40;
-
 const overlap = 8;
 
+const widestRow =
+    Math.max(...rows);
+
+const treeWidth =
+    widestRow *
+    (tileSize - overlap);
+      
 const treeTop = 220;
 
 const treeOffsetX =
