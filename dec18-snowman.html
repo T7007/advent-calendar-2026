@@ -257,6 +257,51 @@ h1 {
 
 <body>
 
+<div
+    id="start-overlay"
+    style="
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.7);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        z-index:5000;
+        cursor:pointer;
+        transition:opacity 1s ease;
+    ">
+
+    <div
+        style="
+            background:white;
+            color:#1f3b7a;
+            padding:25px;
+            border-radius:20px;
+            max-width:320px;
+            text-align:center;
+        ">
+
+        <h2 style="margin-top:0;">
+            🎁 Catch Christmas 🎁
+        </h2>
+
+        <p>
+            Move Santa's sack and catch the good items.
+        </p>
+
+        <p>
+            Avoid the coal and collect
+            40 Christmas goodies!
+        </p>
+
+        <p style="font-weight:bold;">
+            🎄 Tap To Begin 🎄
+        </p>
+
+    </div>
+
+</div>
+      
 <h1>
 🎁 Day 18 🎁
 </h1>
@@ -363,28 +408,56 @@ const goodItems = [
 
 ];
 
+let musicStarted = false;
+
 function startMusic() {
+
+    if (musicStarted)
+        return;
 
     const music =
         document.getElementById(
             "music"
         );
 
-    if (!music.paused)
-        return;
-
     music.volume = 0.2;
 
     music.play()
         .catch(() => {});
+
+    musicStarted = true;
+
 }
 
-document.addEventListener(
-    "pointerdown",
-    startMusic,
-    { once:true }
-);
+document
+    .getElementById(
+        "start-overlay"
+    )
+    .addEventListener(
+        "click",
+        () => {
 
+            startMusic();
+
+            const overlay =
+                document.getElementById(
+                    "start-overlay"
+                );
+
+            overlay.style.opacity = 0;
+
+            setTimeout(
+                () => {
+
+                    overlay.remove();
+
+                },
+                1000
+            );
+
+        }
+    );
+      
 document.addEventListener(
     "visibilitychange",
     () => {
