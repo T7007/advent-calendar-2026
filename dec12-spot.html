@@ -255,12 +255,59 @@
 
         }
 
+        #start-overlay {
+            transition: opacity 1s ease;
+        }
+        
     </style>
 
 </head>
 
 <body>
 
+    <div
+        id="start-overlay"
+        style="
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.7);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            z-index:5000;
+            cursor:pointer;
+        ">
+            
+        <div
+            style="
+                background:white;
+                color:#14213d;
+                padding:25px;
+                border-radius:20px;
+                max-width:320px;
+                text-align:center;
+            ">
+            
+            <h2 style="margin-top:0;">
+                🔍 Spot The Difference 🔍
+            </h2>
+    
+            <p>
+                Find the five differences between the two photos.
+            </p>
+    
+            <p>
+                Tap each difference in the right-hand image.
+            </p>
+    
+            <p style="font-weight:bold;">
+                🎄 Tap To Begin 🎄
+            </p>
+    
+        </div>
+    
+    </div>
+    
     <div class="container">
 
         <div class="card">
@@ -462,20 +509,6 @@
                             return;
                         }
 
-                        if (!musicStarted) {
-
-                            const music =
-                                document.getElementById(
-                                    "music"
-                                );
-
-                            music.volume = 0.2;
-
-                            music.play();
-
-                            musicStarted = true;
-                        }
-
                         hotspot.classList.add(
                             "found"
                         );
@@ -548,6 +581,54 @@
 
         }
 
+        function startMusic() {
+        
+            if (musicStarted)
+                return;
+        
+            const music =
+                document.getElementById(
+                    "music"
+                );
+        
+            music.volume = 0.2;
+        
+            music.play()
+                .catch(() => {});
+        
+            musicStarted = true;
+        
+        }
+        
+        document
+            .getElementById(
+                "start-overlay"
+            )
+            .addEventListener(
+                "click",
+                () => {
+        
+                    startMusic();
+        
+                    const overlay =
+                        document.getElementById(
+                            "start-overlay"
+                        );
+        
+                    overlay.style.opacity = 0;
+        
+                    setTimeout(
+                        () => {
+        
+                            overlay.remove();
+        
+                        },
+                        1000
+                    );
+        
+                }
+            );
+        
         document.addEventListener(
             "visibilitychange",
             () => {
