@@ -204,6 +204,9 @@ body{
     flex-direction:column;
     text-align:center;
     padding:20px;
+
+    opacity:1;
+    transition:opacity 1s ease;
 }
 
 #victory h1{
@@ -298,9 +301,10 @@ body{
         we bring everything together.
     </p>
 
-    <button id="continueBtn">
-        Christmas Day
-    </button>
+      <button id="continueBtn">
+          🌅<br>
+          Enjoy Christmas Eve
+      </button>
 </div>
 
 <div id="start-overlay">
@@ -814,6 +818,34 @@ Init
 
 buildGrid();
 
+document
+.getElementById(
+    "continueBtn"
+)
+.addEventListener(
+    "click",
+    () => {
+
+        const victory =
+            document.getElementById(
+                "victory"
+            );
+
+        victory.style.opacity = 0;
+
+        setTimeout(
+            () => {
+
+                victory.style.display =
+                    "none";
+
+            },
+            1000
+        );
+
+    }
+);
+      
 </script>
 
 </body>
